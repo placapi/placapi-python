@@ -3,7 +3,7 @@
   "info": {
     "title": "PlacApi API",
     "version": "1.0.0",
-    "description": "API REST sobre registros oficiales de Colombia, con tres familias de consultas. Vehicular POR PLACA: RUNT, SOAT, tecnomecánica, multas del SIMIT, antecedentes del vehículo, impuestos, avalúo FASECOLDA y pico y placa. De personas POR NÚMERO DE DOCUMENTO, sin placa: nombre por cédula, licencias de conducción, comparendos, puesto de votación del censo electoral de la Registraduría, Sisbén y Registro Universal de Ingresos, afiliaciones a seguridad social del RUAF, procesos judiciales, bienes y rentas, y antecedentes disciplinarios, fiscales y judiciales. De empresas POR NIT: registro mercantil del RUES, estados financieros y contratación estatal del SECOP II. Con la misma API key cubre además Perú, México, Chile, Brasil y Ecuador: Perú (8): Identidad Perú (DNI/CE), Empresa Perú (SUNARP), Empresa Perú por RUC (SUNAT), Vehículo Perú, Revisión técnica Perú, SOAT Perú, Papeletas Perú, Licencia Perú; México (6): Identidad México (CURP), Cédula profesional México (SEP), Validación INE México (Finanzas CDMX), Multas México (CDMX), Verificación México (CDMX), Licencia México (CDMX, GRO, MIC, PUE y BCN); Chile (9): Contribuyente Chile (RUT), Registro Nacional de Transporte (Chile), Consulta vehicular Chile, Revisión técnica Chile, SOAP Chile, Multas Chile, Encargo por robo Chile, Recalls Chile, Tasación y permiso de circulación Chile; Brasil (1): Identidad Brasil (CPF); Ecuador (2): Consulta vehicular Ecuador, Multas Ecuador. PlacApi no es una entidad oficial del Gobierno colombiano.",
+    "description": "API REST sobre registros oficiales de Colombia, con tres familias de consultas. Vehicular POR PLACA: RUNT, SOAT, tecnomecánica, multas del SIMIT, antecedentes del vehículo, impuestos, avalúo FASECOLDA y pico y placa. De personas POR NÚMERO DE DOCUMENTO, sin placa: nombre por cédula, licencias de conducción, comparendos, puesto de votación del censo electoral de la Registraduría, Sisbén y Registro Universal de Ingresos, afiliaciones a seguridad social del RUAF, procesos judiciales, bienes y rentas, y antecedentes disciplinarios, fiscales y judiciales. De empresas POR NIT: registro mercantil del RUES, estados financieros y contratación estatal del SECOP II. Con la misma API key cubre además Perú, México, Chile, Brasil y Ecuador: Perú (8): Identidad Perú (DNI/CE), Empresa Perú (SUNARP), Empresa Perú por RUC (SUNAT), Vehículo Perú, Revisión técnica Perú, SOAT Perú, Papeletas Perú, Licencia Perú; México (8): Identidad México (CURP), Cédula profesional México (SEP), Validación INE México (Finanzas CDMX), Vehículo México, Multas México (CDMX), Verificación México (CDMX), Licencia México (CDMX, GRO, MIC, PUE y BCN), Reporte de robo México (VIN); Chile (9): Contribuyente Chile (RUT), Registro Nacional de Transporte (Chile), Consulta vehicular Chile, Revisión técnica Chile, SOAP Chile, Multas Chile, Encargo por robo Chile, Recalls Chile, Tasación y permiso de circulación Chile; Brasil (1): Identidad Brasil (CPF); Ecuador (2): Consulta vehicular Ecuador, Multas Ecuador. PlacApi no es una entidad oficial del Gobierno colombiano.",
     "termsOfService": "https://placapi.com/terminos",
     "contact": {
       "name": "Soporte PlacApi",
@@ -120,7 +120,7 @@
     },
     {
       "name": "México",
-      "description": "Multas, verificación y licencia de un vehículo mexicano."
+      "description": "Ficha vehicular por placa, reporte de robo por VIN, multas y verificación de la CDMX y licencia de conducir."
     },
     {
       "name": "Identidad México (CURP, INE, cédula profesional)",
@@ -141,7 +141,7 @@
         "tags": [
           "Reporte completo"
         ],
-        "description": "Todo el conjunto de fuentes en UNA sola llamada, por placa y documento del propietario ACTIVO: bundle vehicular completo (RUNT —Registro Único Nacional de Tránsito—, SOAT, tecnomecánica, antecedentes, multas SIMIT, impuesto, avalúo FASECOLDA —con `fichaTecnica` de 38 campos y `origen`— y pico y placa) MÁS el historial de reclamaciones del vehículo ante aseguradoras —bloque `siniestros`: pérdidas totales y reparaciones indemnizadas, con la misma forma que devuelve `/api/perdida-total`— y la licencia de conducción del propietario (por la misma cédula). Con `ciudad` o `lat`/`lng` (geolocaliza la ciudad; manda sobre `ciudad`) el pico y placa se filtra a esa ciudad y agrega `picoYPlaca.ubicacion`; sin ubicación trae todas las ciudades monitoreadas. El tipo de vehículo se detecta solo desde la clase RUNT; el dígito de placa evaluado lo fija cada ciudad y viene en `digitoPlaca` (por defecto primero para moto, último para carro). El bloque `vehicle` trae además la ficha técnica del registro —capacidad de carga y peso bruto en kg, ejes, llantas, pasajeros, puertas, número de serie y de licencia de tránsito, y las señales `regrabados`, `repotenciado`, `importado`, `vehiculoEnsenanza`, `antiguoClasico` y `seguridadEstado`—, más `tarjetaOperacion` y `polizasRc` (con sus amparos) cuando el vehículo es de servicio público. Desde 0.71.0 llega también el HISTÓRICO completo, no solo lo vigente: `vehicle.tramites` (matrícula inicial, traspasos, cambios de color o de servicio, con fecha, organismo y estado), `soat.historico` y `rtm.historico` con todas las vigencias registradas, `vehicle.normalizacion` cuando el registro marca deficiencia de matrícula, el número de oficio de cada limitación en `antecedentes.embargos[].documento`, y en SIMIT el `departamento` y el `estadoCartera` de cada comparendo, a quién está asociado cada uno (`asociadaDocumento`: la persona consultada es la infractora; `asociadaPlaca`: es de la placa consultada) y el detalle de los `acuerdos` de pago. Cada campo llega `null` (o lista vacía) si el registro no lo reporta para ese vehículo: la ficha se llena por tipo, un vehículo de carga trae capacidad y ejes donde un automóvil trae pasajeros y puertas. El bloque `siniestros` cubre solo vehículos que estuvieron asegurados (`perdidaTotal: false` significa «no figura», no «nunca chocó») y es complementario: si su fuente no responde llega con `data: null` y `errorCode`, y el resto se entrega y se cobra igual. El bloque `impuestos` tiene la misma forma que `/api/impuestos`: `totalPendiente` es el impuesto liquidado de las vigencias sin pagar, sin intereses, y en Atlántico lo que se paga hoy —con intereses, sanciones y descuentos— va en `totalAPagar`, con el desglose en cada vigencia. Cuesta 4 créditos, menos de la mitad de lo que valen sueltas las fuentes que reúne; las cuentas creadas antes del 24 de diciembre de 2026 conservan el precio de 3. A diferencia de los endpoints de una sola fuente, un acierto de caché aquí sí cobra (cada fuente tiene su propia caché), salvo que la misma cuenta repita la misma placa y documento dentro de 24 h. Sin ficha del vehículo no se entrega el resto: un documento ajeno responde 404 `propietario_no_coincide` (las 10 primeras respuestas sin resultado del mes no cobran) y un RUNT caído, 502 sin cobro. Costo: 4 créditos por consulta con datos.",
+        "description": "Todo el conjunto de fuentes en UNA sola llamada, por placa y documento del propietario ACTIVO: bundle vehicular completo (RUNT —Registro Único Nacional de Tránsito—, SOAT, tecnomecánica, antecedentes, multas SIMIT, impuesto, avalúo FASECOLDA —con `fichaTecnica` de 38 campos y `origen`— y pico y placa) MÁS el historial de reclamaciones del vehículo ante aseguradoras —bloque `siniestros`: pérdidas totales y reparaciones indemnizadas, con la misma forma que devuelve `/api/perdida-total`— y la licencia de conducción del propietario (por la misma cédula). Con `ciudad` o `lat`/`lng` (geolocaliza la ciudad; manda sobre `ciudad`) el pico y placa se filtra a esa ciudad y agrega `picoYPlaca.ubicacion`; sin ubicación trae todas las ciudades monitoreadas. El tipo de vehículo se detecta solo desde la clase RUNT; el dígito de placa evaluado lo fija cada ciudad y viene en `digitoPlaca` (por defecto primero para moto, último para carro). El bloque `vehicle` trae además la ficha técnica del registro —capacidad de carga y peso bruto en kg, ejes, llantas, pasajeros, puertas, número de serie y de licencia de tránsito, y las señales `regrabados`, `repotenciado`, `importado`, `vehiculoEnsenanza`, `antiguoClasico` y `seguridadEstado`—, más `tarjetaOperacion` y `polizasRc` (con sus amparos) cuando el vehículo es de servicio público. Desde 0.71.0 llega también el HISTÓRICO completo, no solo lo vigente: `vehicle.tramites` (matrícula inicial, traspasos, cambios de color o de servicio, con fecha, organismo y estado), `soat.historico` y `rtm.historico` con todas las vigencias registradas, `vehicle.normalizacion` cuando el registro marca deficiencia de matrícula, el número de oficio de cada limitación en `antecedentes.embargos[].documento`, y en SIMIT el `departamento` y el `estadoCartera` de cada comparendo, a quién está asociado cada uno (`asociadaDocumento`: la persona consultada es la infractora; `asociadaPlaca`: es de la placa consultada) y el detalle de los `acuerdos` de pago. `soat.data.precioSoat` es lo que cuesta hoy el SOAT anual de ese vehículo, en pesos: la tarifa máxima que fija la Superintendencia Financiera para su categoría (clase, servicio, cilindraje, edad, carga y pasajeros), con la contribución y la tasa del registro incluidas. No es lo que se pagó por las pólizas de `soat.data.historico`, y llega en null si la categoría no se puede determinar o si el vehículo es eléctrico o dedicado a gas, que pagan con descuento de ley. Cada campo llega `null` (o lista vacía) si el registro no lo reporta para ese vehículo: la ficha se llena por tipo, un vehículo de carga trae capacidad y ejes donde un automóvil trae pasajeros y puertas. El bloque `siniestros` cubre solo vehículos que estuvieron asegurados (`perdidaTotal: false` significa «no figura», no «nunca chocó») y es complementario: si su fuente no responde llega con `data: null` y `errorCode`, y el resto se entrega y se cobra igual. El bloque `impuestos` tiene la misma forma que `/api/impuestos`: `totalPendiente` es el impuesto liquidado de las vigencias sin pagar, sin intereses, y en Atlántico lo que se paga hoy —con intereses, sanciones y descuentos— va en `totalAPagar`, con el desglose en cada vigencia. Cuesta 4 créditos, menos de la mitad de lo que valen sueltas las fuentes que reúne; las cuentas creadas antes del 24 de diciembre de 2026 conservan el precio de 3. A diferencia de los endpoints de una sola fuente, un acierto de caché aquí sí cobra (cada fuente tiene su propia caché), salvo que la misma cuenta repita la misma placa y documento dentro de 24 h. Sin ficha del vehículo no se entrega el resto: un documento ajeno responde 404 `propietario_no_coincide` (las 10 primeras respuestas sin resultado del mes no cobran) y un RUNT caído, 502 sin cobro. Costo: 4 créditos por consulta con datos.",
         "x-credits": 4,
         "security": [
           {
@@ -309,10 +309,11 @@
                           "fechaVencimiento": "2026-09-19",
                           "estado": "VIGENTE",
                           "estadoSoat": "EMITIDA",
-                          "tipoTarifa": "120",
+                          "tipoTarifa": "221",
                           "origen": "NACIONAL"
                         }
-                      ]
+                      ],
+                      "precioSoat": 946600
                     }
                   },
                   "rtm": {
@@ -617,7 +618,7 @@
         "tags": [
           "Vehículo (RUNT)"
         ],
-        "description": "Ficha completa del RUNT (Registro Único Nacional de Tránsito) por placa y documento del propietario ACTIVO: informacionGeneral (≈40 campos del vehículo), datosTecnicos, histórico completo de SOAT y de tecnomecánica (todas las vigencias, no solo la última), pólizas de responsabilidad civil, tarjeta de operación, blindaje, solicitudes, garantías mobiliarias, limitaciones a la propiedad y normalización. Desde 0.80.0 trae también las secciones que hasta ahora solo se veían en el portal del registro: desintegracion y certificadoDesintegracion (chatarrización: un certificado emitido significa que el vehículo no puede volver a circular), polizaCaucion, registroInicial y registroInicialInvc (autorización de registro inicial de vehículo nuevo de carga, y su variante del incentivo por reposición del 15%), certificadoDijin, informacionGps, informacionRepotenciado y permisosPcr. Son campos de cola larga: llegan en null salvo que el vehículo los tenga, y garantiasFavorDe pasa a traer el mismo contenido que garantiasMobiliarias porque es el rótulo con el que el registro los publica. Es la respuesta más extensa de la API: si solo necesitas marca/línea/modelo usa Vehículo básico. Fechas del registro: `informacionGeneral.fechaMatricula` (DD/MM/YYYY) y `fechaRegistro` (el mismo dato con la hora exacta, ISO 8601 con offset -05:00) describen cuándo quedó matriculado el vehículo, y `diasMatriculado` es el conteo de días transcurridos. Es la única fecha que existe del vehículo: no hay una fecha anterior a la matrícula (importación, improntas o reconocimiento previo), y los campos `fechaExpedLTImportacion`, `fechaVenciLTImportacion` y `subpartida` se emiten siempre pero llegan vacíos. Dos campos opcionales no cambian la respuesta de quien no los pide: `estadoTecnoMecanica` agrega fuera de `data` si el vehículo aún no debe la primera revisión técnico-mecánica (`NO_APLICA`), la debe y no la tiene (`SIN_REGISTRO`) o tiene revisiones (`CON_REGISTRO`), sin costo extra; `indeterminadoPorPlaca` resuelve por placa los traspasos viejos a persona indeterminada, a la tarifa de `/api/consulta-placa`. Un documento que no es del propietario activo responde 404 `propietario_no_coincide`; sin documento, la misma ficha sale con la placa sola en `/api/consulta-placa` o por VIN en `/api/consulta-por-vin`. Cuesta 1 crédito por consulta con datos; la ficha se guarda en caché hasta 24 h (menos si el SOAT o la tecnomecánica vencen antes) y un acierto de caché no cobra. Costo: 1 crédito por consulta con datos.",
+        "description": "Ficha completa del RUNT (Registro Único Nacional de Tránsito) por placa y documento del propietario ACTIVO: informacionGeneral (≈40 campos del vehículo), datosTecnicos, histórico completo de SOAT y de tecnomecánica (todas las vigencias, no solo la última), pólizas de responsabilidad civil, tarjeta de operación, blindaje, solicitudes, garantías mobiliarias, limitaciones a la propiedad y normalización. Desde 0.80.0 trae también las secciones que hasta ahora solo se veían en el portal del registro: desintegracion y certificadoDesintegracion (chatarrización: un certificado emitido significa que el vehículo no puede volver a circular), polizaCaucion, registroInicial y registroInicialInvc (autorización de registro inicial de vehículo nuevo de carga, y su variante del incentivo por reposición del 15%), certificadoDijin, informacionGps, informacionRepotenciado y permisosPcr. Son campos de cola larga: llegan en null salvo que el vehículo los tenga, y garantiasFavorDe pasa a traer el mismo contenido que garantiasMobiliarias porque es el rótulo con el que el registro los publica. Es la respuesta más extensa de la API: si solo necesitas marca/línea/modelo usa Vehículo básico. `data.precioSoat` es lo que cuesta hoy el SOAT anual de ese vehículo, en pesos: la tarifa máxima que fija la Superintendencia Financiera para su categoría (clase, servicio, cilindraje, edad, carga y pasajeros), con la contribución y la tasa del registro incluidas. No es lo que se pagó por las pólizas de `data.soat`, y llega en null si la categoría no se puede determinar o si el vehículo es eléctrico o dedicado a gas, que pagan con descuento de ley. Fechas del registro: `informacionGeneral.fechaMatricula` (DD/MM/YYYY) y `fechaRegistro` (el mismo dato con la hora exacta, ISO 8601 con offset -05:00) describen cuándo quedó matriculado el vehículo, y `diasMatriculado` es el conteo de días transcurridos. Es la única fecha que existe del vehículo: no hay una fecha anterior a la matrícula (importación, improntas o reconocimiento previo), y los campos `fechaExpedLTImportacion`, `fechaVenciLTImportacion` y `subpartida` se emiten siempre pero llegan vacíos. Dos campos opcionales no cambian la respuesta de quien no los pide: `estadoTecnoMecanica` agrega fuera de `data` si el vehículo aún no debe la primera revisión técnico-mecánica (`NO_APLICA`), la debe y no la tiene (`SIN_REGISTRO`) o tiene revisiones (`CON_REGISTRO`), sin costo extra; `indeterminadoPorPlaca` resuelve por placa los traspasos viejos a persona indeterminada, a la tarifa de `/api/consulta-placa`. Un documento que no es del propietario activo responde 404 `propietario_no_coincide`; sin documento, la misma ficha sale con la placa sola en `/api/consulta-placa` o por VIN en `/api/consulta-por-vin`. Cuesta 1 crédito por consulta con datos; la ficha se guarda en caché hasta 24 h (menos si el SOAT o la tecnomecánica vencen antes) y un acierto de caché no cobra. Costo: 1 crédito por consulta con datos.",
         "x-credits": 1,
         "security": [
           {
@@ -777,9 +778,10 @@
                         "nombrePais": null,
                         "origen": "EXPEDICION",
                         "placa": "ABC123",
-                        "tipoTarifa": "TARIFA PLENA"
+                        "tipoTarifa": "221"
                       }
                     ],
+                    "precioSoat": 946600,
                     "tecnoMecanica": [
                       {
                         "cdaExpide": "CDA FONTIBON S.A.S",
@@ -985,7 +987,7 @@
         "tags": [
           "Vehículo (RUNT)"
         ],
-        "description": "La MISMA ficha del RUNT que `/api/consulta` —informacionGeneral, datosTecnicos, histórico completo de SOAT y tecnomecánica, pólizas, solicitudes, garantías, limitaciones y normalización— pero entrando por VIN en vez de placa, y **sin documento del propietario**. Úsalo cuando tengas el VIN (o el número de chasis) pero no la cédula del dueño: la consulta por placa exige que el documento sea el del propietario ACTIVO y falla si no coincide. La respuesta trae la placa en `data.plate`, así que también sirve de puente VIN → placa. Único campo que cambia frente a `/api/consulta`: `data.documentNumber` viene vacío, porque no se pidió. Fechas del registro: `informacionGeneral.fechaMatricula` (DD/MM/YYYY) y `fechaRegistro` (el mismo dato con la hora exacta, ISO 8601 con offset -05:00) describen cuándo quedó matriculado el vehículo, y `diasMatriculado` es el conteo de días transcurridos. Es la única fecha que existe del vehículo: no hay una fecha anterior a la matrícula (importación, improntas o reconocimiento previo), y los campos `fechaExpedLTImportacion`, `fechaVenciLTImportacion` y `subpartida` se emiten siempre pero llegan vacíos. Con `estadoTecnoMecanica: true` agrega fuera de `data` si el vehículo aún no debe la primera revisión técnico-mecánica (`NO_APLICA`), la debe y no la tiene (`SIN_REGISTRO`) o tiene revisiones (`CON_REGISTRO`), sin costo extra. Solo encuentra vehículos matriculados en Colombia: un VIN que el RUNT no reconoce responde 404 (las 10 primeras respuestas sin resultado del mes no cobran). Para leer fabricante, país y año de un VIN de cualquier país sin consultar el registro está `/api/decodificar-vin`. Cuesta 1 crédito por consulta con datos; la ficha se guarda en caché hasta 24 h por VIN y un acierto de caché no cobra. Costo: 1 crédito por consulta con datos.",
+        "description": "La MISMA ficha del RUNT que `/api/consulta` —informacionGeneral, datosTecnicos, histórico completo de SOAT y tecnomecánica, pólizas, solicitudes, garantías, limitaciones y normalización— pero entrando por VIN en vez de placa, y **sin documento del propietario**. Úsalo cuando tengas el VIN (o el número de chasis) pero no la cédula del dueño: la consulta por placa exige que el documento sea el del propietario ACTIVO y falla si no coincide. La respuesta trae la placa en `data.plate`, así que también sirve de puente VIN → placa. Único campo que cambia frente a `/api/consulta`: `data.documentNumber` viene vacío, porque no se pidió. `data.precioSoat` es lo que cuesta hoy el SOAT anual de ese vehículo, en pesos: la tarifa máxima que fija la Superintendencia Financiera para su categoría (clase, servicio, cilindraje, edad, carga y pasajeros), con la contribución y la tasa del registro incluidas. No es lo que se pagó por las pólizas de `data.soat`, y llega en null si la categoría no se puede determinar o si el vehículo es eléctrico o dedicado a gas, que pagan con descuento de ley. Fechas del registro: `informacionGeneral.fechaMatricula` (DD/MM/YYYY) y `fechaRegistro` (el mismo dato con la hora exacta, ISO 8601 con offset -05:00) describen cuándo quedó matriculado el vehículo, y `diasMatriculado` es el conteo de días transcurridos. Es la única fecha que existe del vehículo: no hay una fecha anterior a la matrícula (importación, improntas o reconocimiento previo), y los campos `fechaExpedLTImportacion`, `fechaVenciLTImportacion` y `subpartida` se emiten siempre pero llegan vacíos. Con `estadoTecnoMecanica: true` agrega fuera de `data` si el vehículo aún no debe la primera revisión técnico-mecánica (`NO_APLICA`), la debe y no la tiene (`SIN_REGISTRO`) o tiene revisiones (`CON_REGISTRO`), sin costo extra. Solo encuentra vehículos matriculados en Colombia: un VIN que el RUNT no reconoce responde 404 (las 10 primeras respuestas sin resultado del mes no cobran). Para leer fabricante, país y año de un VIN de cualquier país sin consultar el registro está `/api/decodificar-vin`. Cuesta 1 crédito por consulta con datos; la ficha se guarda en caché hasta 24 h por VIN y un acierto de caché no cobra. Costo: 1 crédito por consulta con datos.",
         "x-credits": 1,
         "security": [
           {
@@ -1111,9 +1113,10 @@
                         "nombrePais": null,
                         "origen": "EXPEDICION",
                         "placa": "ABC123",
-                        "tipoTarifa": "TARIFA PLENA"
+                        "tipoTarifa": "221"
                       }
                     ],
+                    "precioSoat": 946600,
                     "tecnoMecanica": [
                       {
                         "cdaExpide": "CDA FONTIBON S.A.S",
@@ -1431,7 +1434,7 @@
         "tags": [
           "Consulta solo con la placa"
         ],
-        "description": "Consulta vehicular del RUNT (Registro Único Nacional de Tránsito) por placa SOLA, sin el documento del propietario, con la MISMA respuesta que `/api/consulta`: el mismo JSON (`data`, `mode`, `fetchedAt`) y la misma ficha del registro —`informacionGeneral` con sus ≈48 campos (marca, línea, modelo, clase, carrocería, color, cilindraje, combustible, servicio, motor, chasis, VIN, licencia de tránsito, estado, organismo, fecha de matrícula, ejes, pasajeros, peso, puertas…), `datosTecnicos`, el histórico de SOAT y de tecnomecánica, pólizas de responsabilidad civil, tarjeta de operación, blindaje, solicitudes, garantías mobiliarias, limitaciones a la propiedad, normalización y los acordeones de cola larga (desintegración, póliza de caución, registro inicial, DIJIN, GPS, repotenciado, permisos PCR)—. Quien ya integró `/api/consulta` usa el mismo parser. Única diferencia: `data.documentNumber` llega en null, porque no se envía documento. Recibe solo la placa y devuelve la ficha completa en casi todos los vehículos. En menos del 0,1% de las placas, casi siempre vehículos viejos sin VIN ni revisiones técnico-mecánicas registradas, la respuesta trae lo que tiene el registro —la identificación del vehículo y sus SOAT y revisiones más recientes— y llega en null todo lo que no se pudo leer (`datosTecnicos`, limitaciones, garantías y las demás secciones): null significa «no consultado», nunca «no tiene». Una placa sin registro: 404 `vehiculo_no_registrado`; el registro sin responder: 502 `source_error`, sin cobro y reintentable. En `sandbox.placapi.com` responde a cualquier API key sin cobrar, solo con las placas de prueba (otra placa: 400 `placa_fuera_de_sandbox` con la lista). Cuesta 10 créditos por consulta con datos; una placa sin registro cuesta 1, y solo pasados los sin-resultado gratis del mes. Costo: 10 créditos por consulta con datos.",
+        "description": "Consulta vehicular del RUNT (Registro Único Nacional de Tránsito) por placa SOLA, sin el documento del propietario, con la MISMA respuesta que `/api/consulta`: el mismo JSON (`data`, `mode`, `fetchedAt`) y la misma ficha del registro —`informacionGeneral` con sus ≈48 campos (marca, línea, modelo, clase, carrocería, color, cilindraje, combustible, servicio, motor, chasis, VIN, licencia de tránsito, estado, organismo, fecha de matrícula, ejes, pasajeros, peso, puertas…), `datosTecnicos`, el histórico de SOAT y de tecnomecánica, pólizas de responsabilidad civil, tarjeta de operación, blindaje, solicitudes, garantías mobiliarias, limitaciones a la propiedad, normalización y los acordeones de cola larga (desintegración, póliza de caución, registro inicial, DIJIN, GPS, repotenciado, permisos PCR)—. Quien ya integró `/api/consulta` usa el mismo parser. Única diferencia: `data.documentNumber` llega en null, porque no se envía documento. `data.precioSoat` es lo que cuesta hoy el SOAT anual de ese vehículo, en pesos: la tarifa máxima que fija la Superintendencia Financiera para su categoría (clase, servicio, cilindraje, edad, carga y pasajeros), con la contribución y la tasa del registro incluidas. No es lo que se pagó por las pólizas de `data.soat`, y llega en null si la categoría no se puede determinar o si el vehículo es eléctrico o dedicado a gas, que pagan con descuento de ley. Recibe solo la placa y devuelve la ficha completa en casi todos los vehículos. En menos del 0,1% de las placas, casi siempre vehículos viejos sin VIN ni revisiones técnico-mecánicas registradas, la respuesta trae lo que tiene el registro —la identificación del vehículo y sus SOAT y revisiones más recientes— y llega en null todo lo que no se pudo leer (`datosTecnicos`, limitaciones, garantías y las demás secciones): null significa «no consultado», nunca «no tiene». Una placa sin registro: 404 `vehiculo_no_registrado`; el registro sin responder: 502 `source_error`, sin cobro y reintentable. En `sandbox.placapi.com` responde a cualquier API key sin cobrar, solo con las placas de prueba (otra placa: 400 `placa_fuera_de_sandbox` con la lista). Cuesta 10 créditos por consulta con datos; una placa sin registro cuesta 1, y solo pasados los sin-resultado gratis del mes. Costo: 10 créditos por consulta con datos.",
         "x-credits": 10,
         "security": [
           {
@@ -1552,9 +1555,10 @@
                         "nombrePais": null,
                         "origen": "EXPEDICION",
                         "placa": "ABC123",
-                        "tipoTarifa": "TARIFA PLENA"
+                        "tipoTarifa": "221"
                       }
                     ],
+                    "precioSoat": 946600,
                     "tecnoMecanica": [
                       {
                         "cdaExpide": "CDA FONTIBON S.A.S",
@@ -5716,6 +5720,132 @@
         }
       }
     },
+    "/vehiculo-mx": {
+      "post": {
+        "operationId": "vehiculo-mx",
+        "summary": "Vehículo México",
+        "tags": [
+          "México"
+        ],
+        "description": "Ficha técnica de un vehículo mexicano por placa, desde el registro público vehicular nacional, más su estado de robo cruzado contra cuatro fuentes: procuración de justicia local, aseguradoras, avisos ministeriales y el registro de robo de EE. UU./Canadá. Devuelve los 13 campos canónicos comunes a todos los países; los que el registro no publica llegan en `null` y quedan listados en `cobertura.noPublicados`. En `reporteRobo`, `reportado` es `true` si alguna fuente reporta, `false` si ninguna lo hace y `null` cuando ninguna respondió; `status` es `danger` con reporte, `ok` si las cuatro fuentes respondieron sin reporte e `info` si faltó alguna (la que no respondió llega en `null` dentro de `fuentes`). Un vehículo fuera del padrón responde 404 `no_inscrito` y no cobra (la cobertura del registro es parcial y eso no es un error). No incluye datos del propietario. Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
+        "x-credits": 1,
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "placa"
+                ],
+                "properties": {
+                  "placa": {
+                    "type": "string",
+                    "example": "ABC1234",
+                    "description": "Placa mexicana, sin guiones ni espacios (5 a 7 caracteres alfanuméricos)."
+                  },
+                  "refresh": {
+                    "type": "boolean",
+                    "example": false,
+                    "description": "Ignora la caché y vuelve a consultar la fuente oficial. Ojo: una consulta refrescada con datos siempre cobra (el hit de caché no)."
+                  }
+                }
+              },
+              "example": {
+                "placa": "ABC1234"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Consulta ejecutada. Cada fuente reporta su propio status (ok, empty, error).",
+            "content": {
+              "application/json": {
+                "example": {
+                  "source": "vehiculo",
+                  "status": "ok",
+                  "data": {
+                    "pais": "MX",
+                    "placa": "ABC1234",
+                    "clase": "AUTOMOVIL",
+                    "tipo": null,
+                    "carroceria": "SEDAN",
+                    "marca": "VOLKSWAGEN",
+                    "linea": "JETTA",
+                    "capacidadPasajeros": null,
+                    "capacidadCargaKg": null,
+                    "color": null,
+                    "modelo": 2004,
+                    "servicioPublico": null,
+                    "vin": "3VWFE21C04M000001",
+                    "combustible": null,
+                    "cilindraje": null,
+                    "reporteRobo": {
+                      "reportado": false,
+                      "fuentes": {
+                        "fiscalia": false,
+                        "ocra": false,
+                        "usaCanada": false,
+                        "avisosJudiciales": false
+                      }
+                    }
+                  },
+                  "cobertura": {
+                    "disponibles": [
+                      "clase",
+                      "carroceria",
+                      "marca",
+                      "linea",
+                      "modelo",
+                      "vin",
+                      "cilindraje"
+                    ],
+                    "noPublicados": [
+                      "tipo",
+                      "capacidadPasajeros",
+                      "capacidadCargaKg",
+                      "color",
+                      "servicioPublico",
+                      "combustible"
+                    ]
+                  },
+                  "portalUrl": "https://www2.repuve.gob.mx:8443/ciudadania/",
+                  "mode": "live",
+                  "fetchedAt": "2026-07-24T15:04:05.000Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Cuerpo inválido: placa o documento con formato incorrecto (code: bad_request)."
+          },
+          "401": {
+            "description": "No autenticado o API key inválida (code: unauthorized)."
+          },
+          "402": {
+            "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
+          },
+          "404": {
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
+          },
+          "429": {
+            "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
+          },
+          "500": {
+            "description": "Error interno (code: internal_error)."
+          },
+          "502": {
+            "description": "La fuente oficial no respondió a tiempo (code: source_error). Reintentar más tarde. No se cobra crédito."
+          }
+        }
+      }
+    },
     "/multas-mx": {
       "post": {
         "operationId": "multas-mx",
@@ -6020,6 +6150,100 @@
                     "mensaje": null
                   },
                   "portalUrl": "https://data.finanzas.cdmx.gob.mx/consulta_adeudos",
+                  "mode": "live",
+                  "fetchedAt": "2026-07-24T15:04:05.000Z",
+                  "cost": 1
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Cuerpo inválido: placa o documento con formato incorrecto (code: bad_request)."
+          },
+          "401": {
+            "description": "No autenticado o API key inválida (code: unauthorized)."
+          },
+          "402": {
+            "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
+          },
+          "404": {
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
+          },
+          "429": {
+            "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
+          },
+          "500": {
+            "description": "Error interno (code: internal_error)."
+          },
+          "502": {
+            "description": "La fuente oficial no respondió a tiempo (code: source_error). Reintentar más tarde. No se cobra crédito."
+          }
+        }
+      }
+    },
+    "/soat-mx": {
+      "post": {
+        "operationId": "soat-mx",
+        "summary": "Reporte de robo México (VIN)",
+        "tags": [
+          "México"
+        ],
+        "description": "Reporte de robo de un vehículo mexicano por VIN (NIV/número de serie), desde el registro público vehicular nacional: el estado de robo cruza cuatro fuentes (procuración de justicia local, aseguradoras, avisos ministeriales y el registro de robo de EE. UU./Canadá) y se entrega en `reportado`, con el veredicto en `mensaje` y el detalle por fuente en `fuentes` (`null` = esa fuente no respondió). `mensaje` es `CON REPORTE DE ROBO` si alguna lo reporta, `SIN REPORTE DE ROBO` solo si respondieron las cuatro y `CONSULTA INCOMPLETA` si faltó alguna; `status` es `danger`, `ok` e `info`, en ese orden. Si no respondió ninguna, es un 502 y no cobra. Un VIN fuera del padrón responde 404 `no_inscrito` y no cobra. No incluye datos del propietario ni del asegurado. Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
+        "x-credits": 1,
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "vin"
+                ],
+                "properties": {
+                  "vin": {
+                    "type": "string",
+                    "example": "3VWFE21C04M000001",
+                    "description": "VIN/NIV de 11 a 17 caracteres alfanuméricos (sin I, O ni Q). Alias aceptados: `niv`, `serie`."
+                  },
+                  "refresh": {
+                    "type": "boolean",
+                    "example": false,
+                    "description": "Ignora la caché y vuelve a consultar la fuente oficial. Ojo: una consulta refrescada con datos siempre cobra (el hit de caché no)."
+                  }
+                }
+              },
+              "example": {
+                "vin": "3VWFE21C04M000001"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Consulta ejecutada. Cada fuente reporta su propio status (ok, empty, error).",
+            "content": {
+              "application/json": {
+                "example": {
+                  "source": "soat",
+                  "status": "ok",
+                  "data": {
+                    "pais": "MX",
+                    "vin": "3VWFE21C04M000001",
+                    "reportado": false,
+                    "mensaje": "SIN REPORTE DE ROBO",
+                    "fuentes": {
+                      "fiscalia": false,
+                      "ocra": false,
+                      "usaCanada": false,
+                      "avisosJudiciales": false
+                    }
+                  },
+                  "portalUrl": "https://www2.repuve.gob.mx:8443/ciudadania/",
                   "mode": "live",
                   "fetchedAt": "2026-07-24T15:04:05.000Z",
                   "cost": 1

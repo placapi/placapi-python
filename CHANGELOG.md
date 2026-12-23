@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.1.2
+
+- Endpoints nuevos en el catálogo: `vehiculo-mx` (ficha de un vehículo mexicano por placa) y `soat-mx`
+  (reporte de robo por VIN), con `call("vehiculo-mx", …)` y `call("soat-mx", …)`.
+
 ## 0.1.1
 
 - Endpoint nuevo en el catálogo: `sarlaft` (listas de sanciones, PEP y antecedentes de una contraparte

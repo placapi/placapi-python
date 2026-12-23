@@ -294,6 +294,13 @@ ENDPOINTS: Dict[str, Endpoint] = {
         1,
         ('placa',),
     ),
+    'vehiculo-mx': Endpoint(
+        '/vehiculo-mx',
+        'Vehículo México',
+        'México',
+        1,
+        ('placa',),
+    ),
     'multas-mx': Endpoint(
         '/multas-mx',
         'Multas México (CDMX)',
@@ -314,6 +321,13 @@ ENDPOINTS: Dict[str, Endpoint] = {
         'México',
         1,
         ('curp',),
+    ),
+    'soat-mx': Endpoint(
+        '/soat-mx',
+        'Reporte de robo México (VIN)',
+        'México',
+        1,
+        ('vin',),
     ),
     'revision-tecnica-pe': Endpoint(
         '/revision-tecnica-pe',

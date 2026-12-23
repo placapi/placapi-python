@@ -217,7 +217,7 @@ ENDPOINTS["consulta"].required       # ('placa', 'docType', 'docNumber')
 
 <!-- endpoints:inicio -->
 
-Generada desde el OpenAPI 1.0.0 de producción (90 endpoints). Créditos según `x-credits`.
+Generada desde el OpenAPI 1.0.0 de producción (92 endpoints). Créditos según `x-credits`.
 
 ### Colombia
 
@@ -379,9 +379,11 @@ Generada desde el OpenAPI 1.0.0 de producción (90 endpoints). Créditos según 
 | `identidad-mx` | Identidad México (CURP) | 2 | `documento` | `call("identidad-mx", …)` |
 | `cedula-profesional-mx` | Cédula profesional México (SEP) | 1 | `documento` | `call("cedula-profesional-mx", …)` |
 | `ine-mx` | Validación INE México (Finanzas CDMX) | 1 | `documento` | `call("ine-mx", …)` |
+| `vehiculo-mx` | Vehículo México | 1 | `placa` | `call("vehiculo-mx", …)` |
 | `multas-mx` | Multas México (CDMX) | 1 | `placa` | `call("multas-mx", …)` |
 | `verificacion-mx` | Verificación México (CDMX) | 1 | `placa` | `call("verificacion-mx", …)` |
 | `licencia-mx` | Licencia México (CDMX, GRO, MIC, PUE y BCN) | 1 | `curp` | `call("licencia-mx", …)` |
+| `soat-mx` | Reporte de robo México (VIN) | 1 | `vin` | `call("soat-mx", …)` |
 
 #### Ecuador
 
