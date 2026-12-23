@@ -248,7 +248,8 @@ class Catalogo(unittest.TestCase):
     def test_catalogo_generado_del_openapi(self) -> None:
         self.assertGreaterEqual(len(ENDPOINTS), 80)
         self.assertEqual(ENDPOINTS["consulta-full"].path, "/consulta-full")
-        self.assertEqual(ENDPOINTS["consulta-full"].credits, 3)
+        self.assertEqual(ENDPOINTS["consulta-full"].credits, 4)
+        self.assertEqual(ENDPOINTS["sarlaft"].credits, 7)
         self.assertEqual(ENDPOINTS["consulta"].required, ("placa", "docType", "docNumber"))
         self.assertEqual(ENDPOINTS["consulta-placa"].required, ("placa",))
 

@@ -3,7 +3,7 @@
   "info": {
     "title": "PlacApi API",
     "version": "1.0.0",
-    "description": "API REST sobre registros oficiales de Colombia, con dos familias de consultas. Vehicular POR PLACA: RUNT, SOAT, tecnomecánica, multas del SIMIT, antecedentes del vehículo, impuestos, avalúo FASECOLDA y pico y placa. De personas POR NÚMERO DE DOCUMENTO, sin placa: nombre por cédula, licencias de conducción, comparendos, puesto de votación del censo electoral de la Registraduría, Sisbén y Registro Universal de Ingresos, afiliaciones a seguridad social del RUAF, registro mercantil del RUES, contratación estatal del SECOP II, procesos judiciales, bienes y rentas, y antecedentes disciplinarios, fiscales y judiciales. Con la misma API key cubre además Perú, México, Chile, Brasil y Ecuador: Perú (8): Identidad Perú (DNI/CE), Empresa Perú (SUNARP), Empresa Perú por RUC (SUNAT), Vehículo Perú, Revisión técnica Perú, SOAT Perú, Papeletas Perú, Licencia Perú; México (6): Identidad México (CURP), Cédula profesional México (SEP), Validación INE México (Finanzas CDMX), Multas México (CDMX), Verificación México (CDMX), Licencia México (CDMX, GRO, MIC, PUE y BCN); Chile (9): Contribuyente Chile (RUT), Registro Nacional de Transporte (Chile), Consulta vehicular Chile, Revisión técnica Chile, SOAP Chile, Multas Chile, Encargo por robo Chile, Recalls Chile, Tasación y permiso de circulación Chile; Brasil (1): Identidad Brasil (CPF); Ecuador (2): Consulta vehicular Ecuador, Multas Ecuador. PlacApi no es una entidad oficial del Gobierno colombiano.",
+    "description": "API REST sobre registros oficiales de Colombia, con tres familias de consultas. Vehicular POR PLACA: RUNT, SOAT, tecnomecánica, multas del SIMIT, antecedentes del vehículo, impuestos, avalúo FASECOLDA y pico y placa. De personas POR NÚMERO DE DOCUMENTO, sin placa: nombre por cédula, licencias de conducción, comparendos, puesto de votación del censo electoral de la Registraduría, Sisbén y Registro Universal de Ingresos, afiliaciones a seguridad social del RUAF, procesos judiciales, bienes y rentas, y antecedentes disciplinarios, fiscales y judiciales. De empresas POR NIT: registro mercantil del RUES, estados financieros y contratación estatal del SECOP II. Con la misma API key cubre además Perú, México, Chile, Brasil y Ecuador: Perú (8): Identidad Perú (DNI/CE), Empresa Perú (SUNARP), Empresa Perú por RUC (SUNAT), Vehículo Perú, Revisión técnica Perú, SOAT Perú, Papeletas Perú, Licencia Perú; México (6): Identidad México (CURP), Cédula profesional México (SEP), Validación INE México (Finanzas CDMX), Multas México (CDMX), Verificación México (CDMX), Licencia México (CDMX, GRO, MIC, PUE y BCN); Chile (9): Contribuyente Chile (RUT), Registro Nacional de Transporte (Chile), Consulta vehicular Chile, Revisión técnica Chile, SOAP Chile, Multas Chile, Encargo por robo Chile, Recalls Chile, Tasación y permiso de circulación Chile; Brasil (1): Identidad Brasil (CPF); Ecuador (2): Consulta vehicular Ecuador, Multas Ecuador. PlacApi no es una entidad oficial del Gobierno colombiano.",
     "termsOfService": "https://placapi.com/terminos",
     "contact": {
       "name": "Soporte PlacApi",
@@ -19,7 +19,38 @@
       "pricePerQuery": 349,
       "pricePerQueryFromCredits": 100,
       "currency": "COP",
-      "note": "Se cobra el número de créditos de cada endpoint (x-credits) cuando la consulta devuelve datos: 1 crédito la mayoría, 2 en varios de persona y 3 en consulta-full. Una consulta sin resultado (404) trae 10 gratis por mes y por cada código de sin-resultado, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir la misma consulta (misma placa y documento) dentro de la ventana de caché se responde con fromCache: true y NO vuelve a cobrar; la ventana va de 24h (datos del vehículo) a 30 días según la fuente. Excepción: consulta-full cobra también desde caché, salvo que la misma cuenta ya haya pagado esa placa con ese documento en las últimas 24 horas (esa repetición desde caché no vuelve a cobrar). Repetir la MISMA consulta (misma cuenta, endpoint y placa) dentro de 10 segundos se responde igual pero no vuelve a cobrar: se reembolsa con el motivo duplicado_reciente."
+      "creditTiers": [
+        {
+          "minCredits": 30,
+          "pricePerCredit": 700
+        },
+        {
+          "minCredits": 100,
+          "pricePerCredit": 349
+        },
+        {
+          "minCredits": 1000,
+          "pricePerCredit": 249
+        },
+        {
+          "minCredits": 5000,
+          "pricePerCredit": 149
+        },
+        {
+          "minCredits": 10000,
+          "pricePerCredit": 139
+        },
+        {
+          "minCredits": 20000,
+          "pricePerCredit": 119
+        },
+        {
+          "minCredits": 50000,
+          "pricePerCredit": 99
+        }
+      ],
+      "url": "https://placapi.com/comprar",
+      "note": "Elige el tramo por el total de créditos comprados en una sola operación. El precio unitario se aplica a toda la compra. pricePerQuery es la referencia para un crédito en el tramo base. Cada endpoint indica su consumo en x-credits. El cobro de respuestas sin resultado depende del endpoint y del código. Repetir la misma consulta (misma placa y documento) dentro de la ventana de caché se responde con fromCache: true y NO vuelve a cobrar; la ventana va de 24h (datos del vehículo) a 30 días según la fuente. Excepción: consulta-full cobra también desde caché, salvo que la misma cuenta ya haya pagado esa placa con ese documento en las últimas 24 horas (esa repetición desde caché no vuelve a cobrar). Repetir la MISMA consulta (misma cuenta, endpoint y placa) dentro de 10 segundos se responde igual pero no vuelve a cobrar: se reembolsa con el motivo duplicado_reciente."
     }
   },
   "tags": [
@@ -61,7 +92,7 @@
     },
     {
       "name": "Empresas y Estado",
-      "description": "Debida diligencia sobre la contraparte: registro mercantil, estados financieros, contratación con el Estado, procesos judiciales, declaración de bienes y rentas y registros sanitarios de sus productos."
+      "description": "Debida diligencia sobre la contraparte: verificación SARLAFT en una llamada, registro mercantil, estados financieros, contratación con el Estado, procesos judiciales, declaración de bienes y rentas y registros sanitarios de sus productos."
     },
     {
       "name": "Identidad Perú (DNI/CE)",
@@ -110,8 +141,8 @@
         "tags": [
           "Reporte completo"
         ],
-        "description": "Todo el conjunto de fuentes en UNA sola llamada, por placa y documento del propietario ACTIVO: bundle vehicular completo (RUNT —Registro Único Nacional de Tránsito—, SOAT, tecnomecánica, antecedentes, multas SIMIT, impuesto, avalúo FASECOLDA —con `fichaTecnica` de 38 campos y `origen`— y pico y placa) MÁS el historial de reclamaciones del vehículo ante aseguradoras —bloque `siniestros`: pérdidas totales y reparaciones indemnizadas, con la misma forma que devuelve `/api/perdida-total`— y la licencia de conducción del propietario (por la misma cédula). Con `ciudad` o `lat`/`lng` (geolocaliza la ciudad; manda sobre `ciudad`) el pico y placa se filtra a esa ciudad y agrega `picoYPlaca.ubicacion`; sin ubicación trae todas las ciudades monitoreadas. El tipo de vehículo se detecta solo desde la clase RUNT; el dígito de placa evaluado lo fija cada ciudad y viene en `digitoPlaca` (por defecto primero para moto, último para carro). El bloque `vehicle` trae además la ficha técnica del registro —capacidad de carga y peso bruto en kg, ejes, llantas, pasajeros, puertas, número de serie y de licencia de tránsito, y las señales `regrabados`, `repotenciado`, `importado`, `vehiculoEnsenanza`, `antiguoClasico` y `seguridadEstado`—, más `tarjetaOperacion` y `polizasRc` (con sus amparos) cuando el vehículo es de servicio público. Desde 0.71.0 llega también el HISTÓRICO completo, no solo lo vigente: `vehicle.tramites` (matrícula inicial, traspasos, cambios de color o de servicio, con fecha, organismo y estado), `soat.historico` y `rtm.historico` con todas las vigencias registradas, `vehicle.normalizacion` cuando el registro marca deficiencia de matrícula, el número de oficio de cada limitación en `antecedentes.embargos[].documento`, y en SIMIT el `departamento` y el `estadoCartera` de cada comparendo, a quién está asociado cada uno (`asociadaDocumento`: la persona consultada es la infractora; `asociadaPlaca`: es de la placa consultada) y el detalle de los `acuerdos` de pago. Cada campo llega `null` (o lista vacía) si el registro no lo reporta para ese vehículo: la ficha se llena por tipo, un vehículo de carga trae capacidad y ejes donde un automóvil trae pasajeros y puertas. El bloque `siniestros` cubre solo vehículos que estuvieron asegurados (`perdidaTotal: false` significa «no figura», no «nunca chocó») y es complementario: si su fuente no responde llega con `data: null` y `errorCode`, y el resto se entrega y se cobra igual. El bloque `impuestos` tiene la misma forma que `/api/impuestos`: `totalPendiente` es el impuesto liquidado de las vigencias sin pagar, sin intereses, y en Atlántico lo que se paga hoy —con intereses, sanciones y descuentos— va en `totalAPagar`, con el desglose en cada vigencia. Cuesta 3 créditos: menos de la tercera parte de lo que valen sueltas las fuentes que reúne. A diferencia de los endpoints de una sola fuente, un acierto de caché aquí sí cobra (cada fuente tiene su propia caché), salvo que la misma cuenta repita la misma placa y documento dentro de 24 h. Sin ficha del vehículo no se entrega el resto: un documento ajeno responde 404 `propietario_no_coincide` (las 10 primeras respuestas sin resultado del mes no cobran) y un RUNT caído, 502 sin cobro. Costo: 3 créditos por consulta con datos.",
-        "x-credits": 3,
+        "description": "Todo el conjunto de fuentes en UNA sola llamada, por placa y documento del propietario ACTIVO: bundle vehicular completo (RUNT —Registro Único Nacional de Tránsito—, SOAT, tecnomecánica, antecedentes, multas SIMIT, impuesto, avalúo FASECOLDA —con `fichaTecnica` de 38 campos y `origen`— y pico y placa) MÁS el historial de reclamaciones del vehículo ante aseguradoras —bloque `siniestros`: pérdidas totales y reparaciones indemnizadas, con la misma forma que devuelve `/api/perdida-total`— y la licencia de conducción del propietario (por la misma cédula). Con `ciudad` o `lat`/`lng` (geolocaliza la ciudad; manda sobre `ciudad`) el pico y placa se filtra a esa ciudad y agrega `picoYPlaca.ubicacion`; sin ubicación trae todas las ciudades monitoreadas. El tipo de vehículo se detecta solo desde la clase RUNT; el dígito de placa evaluado lo fija cada ciudad y viene en `digitoPlaca` (por defecto primero para moto, último para carro). El bloque `vehicle` trae además la ficha técnica del registro —capacidad de carga y peso bruto en kg, ejes, llantas, pasajeros, puertas, número de serie y de licencia de tránsito, y las señales `regrabados`, `repotenciado`, `importado`, `vehiculoEnsenanza`, `antiguoClasico` y `seguridadEstado`—, más `tarjetaOperacion` y `polizasRc` (con sus amparos) cuando el vehículo es de servicio público. Desde 0.71.0 llega también el HISTÓRICO completo, no solo lo vigente: `vehicle.tramites` (matrícula inicial, traspasos, cambios de color o de servicio, con fecha, organismo y estado), `soat.historico` y `rtm.historico` con todas las vigencias registradas, `vehicle.normalizacion` cuando el registro marca deficiencia de matrícula, el número de oficio de cada limitación en `antecedentes.embargos[].documento`, y en SIMIT el `departamento` y el `estadoCartera` de cada comparendo, a quién está asociado cada uno (`asociadaDocumento`: la persona consultada es la infractora; `asociadaPlaca`: es de la placa consultada) y el detalle de los `acuerdos` de pago. Cada campo llega `null` (o lista vacía) si el registro no lo reporta para ese vehículo: la ficha se llena por tipo, un vehículo de carga trae capacidad y ejes donde un automóvil trae pasajeros y puertas. El bloque `siniestros` cubre solo vehículos que estuvieron asegurados (`perdidaTotal: false` significa «no figura», no «nunca chocó») y es complementario: si su fuente no responde llega con `data: null` y `errorCode`, y el resto se entrega y se cobra igual. El bloque `impuestos` tiene la misma forma que `/api/impuestos`: `totalPendiente` es el impuesto liquidado de las vigencias sin pagar, sin intereses, y en Atlántico lo que se paga hoy —con intereses, sanciones y descuentos— va en `totalAPagar`, con el desglose en cada vigencia. Cuesta 4 créditos, menos de la mitad de lo que valen sueltas las fuentes que reúne; las cuentas creadas antes del 24 de diciembre de 2026 conservan el precio de 3. A diferencia de los endpoints de una sola fuente, un acierto de caché aquí sí cobra (cada fuente tiene su propia caché), salvo que la misma cuenta repita la misma placa y documento dentro de 24 h. Sin ficha del vehículo no se entrega el resto: un documento ajeno responde 404 `propietario_no_coincide` (las 10 primeras respuestas sin resultado del mes no cobran) y un RUNT caído, 502 sin cobro. Costo: 4 créditos por consulta con datos.",
+        "x-credits": 4,
         "security": [
           {
             "ApiKeyAuth": []
@@ -550,7 +581,7 @@
                     "mode": "live",
                     "fetchedAt": "2026-07-24T15:04:05.000Z"
                   },
-                  "cost": 3
+                  "cost": 4
                 }
               }
             }
@@ -565,7 +596,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. Las primeras 10 respuestas sin resultado por cuenta y código al mes son gratuitas. Después se cobra la tarifa del endpoint. Una repetición desde caché no cobra. Consulta charged y freeNoResultsLeft en la respuesta."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -810,7 +841,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. Las primeras 10 respuestas sin resultado por cuenta y código al mes son gratuitas. Después se cobra la tarifa del endpoint. Una repetición desde caché no cobra. Consulta charged y freeNoResultsLeft en la respuesta."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -933,7 +964,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -1144,7 +1175,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. Las primeras 10 respuestas sin resultado por cuenta y código al mes son gratuitas. Después se cobra la tarifa del endpoint. Una repetición desde caché no cobra. Consulta charged y freeNoResultsLeft en la respuesta."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -1261,7 +1292,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. Las primeras 10 respuestas sin resultado por cuenta y código al mes son gratuitas. Después se cobra la tarifa del endpoint. Una repetición desde caché no cobra. Consulta charged y freeNoResultsLeft en la respuesta."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -1379,7 +1410,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. Las primeras 10 respuestas sin resultado por cuenta y código al mes son gratuitas. Después se cobra la tarifa del endpoint. Una repetición desde caché no cobra. Consulta charged y freeNoResultsLeft en la respuesta."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -1585,7 +1616,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Placa sin registro. Las primeras 10 respuestas sin resultado por cuenta y código al mes son gratuitas. Después cuesta 1 crédito, incluso si la ficha con datos cuesta más. Una repetición desde caché no cobra."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -1720,7 +1751,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -1835,7 +1866,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -1955,7 +1986,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -2068,7 +2099,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -2183,7 +2214,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -2329,7 +2360,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -2434,7 +2465,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -2537,7 +2568,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -2683,7 +2714,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -2810,7 +2841,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -2984,7 +3015,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -3137,7 +3168,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -3312,7 +3343,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -3508,7 +3539,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -3728,7 +3759,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. Las primeras 10 respuestas sin resultado por cuenta y código al mes son gratuitas. Después se cobra la tarifa del endpoint. Una repetición desde caché no cobra. Consulta charged y freeNoResultsLeft en la respuesta."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -3827,7 +3858,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -3930,7 +3961,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -4071,7 +4102,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -4166,7 +4197,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -4315,7 +4346,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -4464,7 +4495,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. Las primeras 10 respuestas sin resultado por cuenta y código al mes son gratuitas. Después se cobra la tarifa del endpoint. Una repetición desde caché no cobra. Consulta charged y freeNoResultsLeft en la respuesta."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -4573,7 +4604,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -4674,7 +4705,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -4780,7 +4811,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -4886,7 +4917,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -4995,7 +5026,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -5094,7 +5125,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -5222,7 +5253,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -5339,7 +5370,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -5448,7 +5479,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -5553,7 +5584,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -5574,7 +5605,7 @@
         "tags": [
           "Vehículo Perú (SUNARP, MTC, SUTRAN)"
         ],
-        "description": "Ficha técnica de un vehículo peruano por placa, desde el registro oficial de propiedad vehicular: marca, línea, año del modelo, color y VIN. Usa los 13 campos canónicos que comparte con la ficha de Chile; en Perú el registro publica 5 de ellos y el resto llega en `null`, listados en `cobertura.noPublicados`. Basta la placa, sin documento del propietario. Una placa fuera del registro responde 404 `no_encontrado` y no cobra. No incluye datos del propietario. Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
+        "description": "Ficha técnica de un vehículo peruano por placa, desde el registro oficial de propiedad vehicular: marca, línea, año del modelo, color y VIN. Usa los 13 campos canónicos que comparte con la ficha de Chile; en Perú el registro publica 5 de ellos y el resto llega en `null`, listados en `cobertura.noPublicados`. Trae además `alertaRobo`: `true` si el registro muestra una alerta de robo, `false` si no la muestra y `null` si no se pudo saber. `status` es `danger` con alerta, `ok` sin ella e `info` si no se sabe. Basta la placa, sin documento del propietario. Una placa fuera del registro responde 404 `no_encontrado` y no cobra. No incluye datos del propietario. Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
         "x-credits": 1,
         "security": [
           {
@@ -5632,7 +5663,8 @@
                     "servicioPublico": null,
                     "vin": "JS3TE04V2A4602091",
                     "combustible": null,
-                    "cilindraje": null
+                    "cilindraje": null,
+                    "alertaRobo": false
                   },
                   "cobertura": {
                     "disponibles": [
@@ -5670,7 +5702,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -5790,7 +5822,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -5888,7 +5920,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -6005,7 +6037,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -6131,7 +6163,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -6252,7 +6284,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -6370,7 +6402,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -6478,7 +6510,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -6499,7 +6531,7 @@
         "tags": [
           "Vehículo Chile (Registro Civil, MTT, Juzgados de Policía Local)"
         ],
-        "description": "Multas de tránsito de un vehículo chileno por patente, unidas de tres registros: el detalle con importes de los Juzgados de Policía Local de todo el país (`origen: \"detalle\"`), el Registro de Multas de Tránsito No Pagadas del Servicio de Registro Civil e Identificación (`origen: \"nacional\"`) y las infracciones detectadas por las cámaras del Ministerio de Transportes en los últimos 60 días, que todavía no llegan al juzgado (`origen: \"camaras\"`). Devuelve el total, las pendientes, el monto pendiente en pesos y cada multa con juzgado, comuna, rol de la causa, fecha, monto, infracción y número de denuncia. El `monto` es multa + arancel, que es lo que se paga en ventanilla. Los dos primeros registros listan las mismas causas y **se cruzan por el rol**, así que ninguna aparece dos veces; una causa que solo está en el consolidado llega sin monto. Trae además `permisoCirculacion`, con las multas registradas al corte del 30 de noviembre y si eso bloquea el permiso del año siguiente, que es la pregunta comercial real. El bloque `cobertura` dice cómo respondió cada registro (`ok`, `sin_datos`, `error`): si uno falla, los otros se entregan igual y la respuesta cobra; si el consolidado nacional no respondió, el `status` nunca es `ok` y esa respuesta parcial no se guarda en caché. Solo se reembolsa cuando no respondió ninguno de los tres. Una patente sin multas es una respuesta válida y cobra. No incluye datos del propietario. Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
+        "description": "Multas de tránsito de un vehículo chileno por patente, unidas de tres registros: el detalle con importes de los Juzgados de Policía Local de todo el país (`origen: \"detalle\"`), el Registro de Multas de Tránsito No Pagadas del Servicio de Registro Civil e Identificación (`origen: \"nacional\"`) y las infracciones detectadas por las cámaras del Ministerio de Transportes en los últimos 60 días, que todavía no llegan al juzgado (`origen: \"camaras\"`). Devuelve el total, las pendientes, el monto pendiente en pesos y cada multa con juzgado, comuna, rol de la causa, fecha, monto, infracción y número de denuncia. El `monto` es multa + arancel, que es lo que se paga en ventanilla. Los dos primeros registros listan las mismas causas y **se cruzan por juzgado y rol**, así que ninguna aparece dos veces; una causa que solo está en el consolidado llega sin monto. Trae además `permisoCirculacion`, con las multas registradas al corte del 30 de noviembre y si eso bloquea el permiso del año siguiente, que es la pregunta comercial real. El bloque `cobertura` dice cómo respondió cada registro (`ok`, `sin_datos`, `error`): si uno falla, los otros se entregan igual y la respuesta cobra; si alguno no respondió, el `status` nunca es `ok` y esa respuesta parcial no se guarda en caché. Solo se reembolsa cuando no respondió ninguno de los tres. Una patente sin multas es una respuesta válida y cobra. No incluye datos del propietario. Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
         "x-credits": 1,
         "security": [
           {
@@ -6612,7 +6644,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -6743,7 +6775,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -6764,7 +6796,7 @@
         "tags": [
           "Vehículo Chile (Registro Civil, MTT, Juzgados de Policía Local)"
         ],
-        "description": "Campañas de seguridad (**recalls**) de un vehículo en Chile, por `vin` o por `placa` (de la ficha sale el VIN). `campanas` trae las campañas que **incluyen ese VIN en su lista de unidades afectadas**: es la coincidencia firme (`coincidencia: \"vin_exacto\"`). Una campaña que publicó lista y no trae el VIN **no aparece**, aunque coincidan la marca y el modelo. `posibles` trae, aparte, las campañas que no publicaron lista y coinciden en marca y años (`marca_anio`) o además en modelo cuando se conoce (`marca_modelo_anio`): son para revisar, no un veredicto. Cada campaña trae fecha, defecto, riesgo, medida, si hubo accidentes reportados en Chile, el contacto de la marca y las referencias de la misma campaña en otros países. `status` es `warn` con campañas exactas, `info` solo con posibles y `ok` sin ninguna. No se publica si la reparación ya se hizo (`cobertura.estadoReparacion`). Consultando por patente sin VIN válido en la ficha, `cobertura.vinDisponible` es `false` y solo hay posibles. «Sin recalls» es una respuesta válida y cobra. Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
+        "description": "Campañas de seguridad (**recalls**) de un vehículo en Chile, por `vin` o por `placa` (de la ficha sale el VIN). `campanas` trae las campañas que **incluyen ese VIN en su lista de unidades afectadas**: es la coincidencia firme (`coincidencia: \"vin_exacto\"`). Una campaña que publicó lista y no trae el VIN **no aparece**, aunque coincidan la marca y el modelo. `posibles` trae, aparte, las campañas que no publicaron lista (o todas, si no hay VIN con qué buscar en ella) y coinciden en marca y años (`marca_anio`) o además en modelo cuando se conoce (`marca_modelo_anio`): son para revisar, no un veredicto. Cada campaña trae fecha, defecto, riesgo, medida, si hubo accidentes reportados en Chile, el contacto de la marca y las referencias de la misma campaña en otros países. `status` es `warn` con campañas exactas, `info` solo con posibles y `ok` sin ninguna. No se publica si la reparación ya se hizo (`cobertura.estadoReparacion`). Consultando por patente sin VIN válido en la ficha, `cobertura.vinDisponible` es `false` y solo hay posibles. «Sin recalls» es una respuesta válida y cobra. Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
         "x-credits": 1,
         "security": [
           {
@@ -6879,7 +6911,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -7030,7 +7062,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -7190,7 +7222,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -7338,7 +7370,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -7444,7 +7476,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -7465,7 +7497,7 @@
         "tags": [
           "Vehículo Perú (SUNARP, MTC, SUTRAN)"
         ],
-        "description": "Papeletas de tránsito PENDIENTES de un vehículo peruano por placa, unidas de tres registros: el récord nacional de infracciones en carreteras de la SUTRAN (`origen: \"nacional\"`), las papeletas de Lima Metropolitana del SAT de Lima (`origen: \"lima\"`) y las de la Provincia Constitucional del Callao (`origen: \"callao\"`), que no reporta a los otros dos. Devuelve el total, las pendientes, el monto pendiente en soles y cada papeleta con número, fecha, código y descripción de la infracción, gravedad, monto, estado y entidad. `monto` es la deuda viva: en Lima, importe + costas − descuento; en el Callao, el importe insoluto. El registro nacional no publica montos, así que ahí llega `null` y `montoPendiente` suma solo las que lo traen. `descripcion` es el texto de la infracción según el Reglamento Nacional de Tránsito y llega `null` cuando el código pertenece a otro reglamento; `tipoRegistro` es el rótulo con que el registro nacional clasifica el documento y nunca describe la infracción. Las pagadas no aparecen. El bloque `cobertura` dice cómo respondió cada registro (`ok`, `sin_datos`, `error`): si uno falla, los otros igual se entregan y la respuesta cobra; solo se reembolsa si no respondió ninguno. `status` es `warn` con pendientes y `ok` sin ellas. Una placa sin papeletas es una respuesta válida y cobra. Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
+        "description": "Papeletas de tránsito PENDIENTES de un vehículo peruano por placa, unidas de tres registros: el récord nacional de infracciones en carreteras de la SUTRAN (`origen: \"nacional\"`), las papeletas de Lima Metropolitana del SAT de Lima (`origen: \"lima\"`) y las de la Provincia Constitucional del Callao (`origen: \"callao\"`), que no reporta a los otros dos. Devuelve el total, las pendientes, el monto pendiente en soles y cada papeleta con número, fecha, código y descripción de la infracción, gravedad, monto, estado y entidad. `monto` es la deuda viva: en Lima, importe + costas − descuento; en el Callao, el importe insoluto. El registro nacional no publica montos, así que ahí llega `null` y `montoPendiente` suma solo las que lo traen. `descripcion` es el texto de la infracción según el Reglamento Nacional de Tránsito y llega `null` cuando el código pertenece a otro reglamento; `tipoRegistro` es el rótulo con que el registro nacional clasifica el documento y nunca describe la infracción. Las pagadas no aparecen. El bloque `cobertura` dice cómo respondió cada registro (`ok`, `sin_datos`, `error`): si uno falla, los otros igual se entregan y la respuesta cobra; solo se reembolsa si no respondió ninguno. `status` es `warn` con pendientes y `ok` sin ellas; si un registro no respondió, nunca es `ok`. Una placa sin papeletas es una respuesta válida y cobra. Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
         "x-credits": 1,
         "security": [
           {
@@ -7564,7 +7596,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -7674,7 +7706,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -7818,7 +7850,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -7922,7 +7954,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -8025,7 +8057,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -8137,7 +8169,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -8178,7 +8210,7 @@
                   "nombre": {
                     "type": "string",
                     "example": "JUAN PEREZ GOMEZ",
-                    "description": "Nombre completo de la persona o razón social. El orden no importa: la comparación es por palabras, sin tildes ni puntuación. Se exige que TODAS las palabras del nombre aparezcan en el registro, así que apellidos sueltos devuelven muchas coincidencias y nombres completos muy pocas."
+                    "description": "Nombre completo de la persona o razón social. El orden no importa: la comparación es por palabras, sin tildes ni puntuación. Va en alfabeto latino, como en el documento. Se exige que TODAS las palabras del nombre aparezcan en el registro, así que apellidos sueltos devuelven muchas coincidencias y nombres completos muy pocas."
                   },
                   "refresh": {
                     "type": "boolean",
@@ -8245,7 +8277,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -8286,7 +8318,7 @@
                   "nombre": {
                     "type": "string",
                     "example": "JUAN PEREZ GOMEZ",
-                    "description": "Nombre completo de la persona o razón social, en cualquier orden. La comparación es por palabras, sin tildes ni puntuación, y cubre también los alias que registra cada lista. Se exige que TODAS las palabras del nombre aparezcan en el registro, así que un apellido suelto devuelve muchas coincidencias y un nombre completo muy pocas."
+                    "description": "Nombre completo de la persona o razón social, en cualquier orden. La comparación es por palabras, sin tildes ni puntuación, y cubre también los alias que registra cada lista. Va en alfabeto latino, como en el documento. Se exige que TODAS las palabras del nombre aparezcan en el registro, así que un apellido suelto devuelve muchas coincidencias y un nombre completo muy pocas."
                   },
                   "refresh": {
                     "type": "boolean",
@@ -8391,7 +8423,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -8495,7 +8527,301 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
+          },
+          "429": {
+            "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
+          },
+          "500": {
+            "description": "Error interno (code: internal_error)."
+          },
+          "502": {
+            "description": "La fuente oficial no respondió a tiempo (code: source_error). Reintentar más tarde. No se cobra crédito."
+          }
+        }
+      }
+    },
+    "/sarlaft": {
+      "post": {
+        "operationId": "sarlaft",
+        "summary": "Verificación SARLAFT",
+        "tags": [
+          "Empresas y Estado"
+        ],
+        "description": "Debida diligencia de una contraparte, persona o empresa, en **una sola llamada**: listas de sanciones y buscados (**ONU, Unión Europea, OFAC, Reino Unido, FBI, DEA y Europol**), registro nacional de **Personas Expuestas Políticamente (PEP)** y antecedentes disciplinarios, fiscales y judiciales. Devuelve un `resultado` (`sin_hallazgos`, `revisar`, `alerta` o `incompleto`), los `hallazgos` con su motivo y una **constancia en PDF** con la fecha de cada lista, para el soporte que exige el SARLAFT o el SAGRILAFT. Cada coincidencia dice si viene de una lista **vinculante** para Colombia y si se confirmó por **documento** (`identidad`), que es lo que separa a un sancionado de un homónimo. Con NIT, la razón social y el **representante legal** salen del registro mercantil y el representante se cruza contra listas y PEP sin costo adicional. Si algo pedido no responde, el resultado es `incompleto`, nunca «sin hallazgos». **Cobro por consulta con resultado:** `listas` 2, `pep` 1, `disciplinario` 1, `fiscal` 1, `judicial` 2; lo que falla o no aplica no cobra. Con `consultas: [\"listas\", \"pep\"]` son 3 créditos y responde en segundos. PlacApi informa; la decisión de vincular es de tu oficial de cumplimiento. Costo: 7 créditos por consulta con datos.",
+        "x-credits": 7,
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [],
+                "properties": {
+                  "docType": {
+                    "type": "string",
+                    "example": "CC",
+                    "description": "Tipo de documento. Obligatorio salvo que envíes solo `nombre`. Los antecedentes manejan los suyos —disciplinario: CC, CE, NIT, PPT, PEP; fiscal: CC, CE, TI, PA, PPT, PEP; judicial: CC, CE, PA, CD—; la consulta que no maneja el tipo enviado responde `code: \"no_aplica\"` y no cobra.",
+                    "enum": [
+                      "CC",
+                      "NIT",
+                      "CE",
+                      "PA",
+                      "TI",
+                      "CD",
+                      "PPT",
+                      "PEP"
+                    ]
+                  },
+                  "docNumber": {
+                    "type": "string",
+                    "example": "1020304050",
+                    "description": "Número de documento. El NIT va con o sin dígito de verificación. Alias aceptado: `doc`."
+                  },
+                  "nombre": {
+                    "type": "string",
+                    "example": "JUAN PEREZ GOMEZ",
+                    "description": "Nombre completo o razón social. OPCIONAL con documento: se busca con el nombre del registro y, si lo envías, también con este. Va en alfabeto latino, como en el documento. Sin documento es obligatorio, y solo se consultan `listas` y `pep`."
+                  },
+                  "consultas": {
+                    "type": "array",
+                    "example": [
+                      "listas",
+                      "pep",
+                      "disciplinario",
+                      "fiscal",
+                      "judicial"
+                    ],
+                    "description": "Qué consultar: cualquier combinación de `listas`, `pep`, `disciplinario`, `fiscal`, `judicial` (arreglo en JSON o separadas por coma en GET). Por defecto, todas las que admite lo enviado. Solo se reservan los créditos de las pedidas.",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "listas",
+                        "pep",
+                        "disciplinario",
+                        "fiscal",
+                        "judicial"
+                      ]
+                    }
+                  },
+                  "primerNombre": {
+                    "type": "string",
+                    "example": "JUAN",
+                    "description": "Primer nombre del titular. OPCIONAL: solo agiliza la consulta disciplinaria. No cambia el resultado."
+                  }
+                }
+              },
+              "example": {
+                "docType": "CC",
+                "docNumber": "1020304050"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Consulta ejecutada. Cada fuente reporta su propio status (ok, empty, error).",
+            "content": {
+              "application/json": {
+                "example": {
+                  "source": "sarlaft",
+                  "status": "warn",
+                  "resultado": "revisar",
+                  "descripcion": "1 punto por revisar antes de vincular",
+                  "contraparte": {
+                    "docType": "CC",
+                    "docNumber": "1020304050",
+                    "tipoPersona": "natural",
+                    "nombreEnviado": null,
+                    "nombreRegistro": "JUAN CARLOS PEREZ GOMEZ"
+                  },
+                  "hallazgos": [
+                    {
+                      "consulta": "pep",
+                      "sobre": "contraparte",
+                      "nivel": "revisar",
+                      "detalle": "Persona Expuesta Políticamente: SECRETARIO DE DESPACHO, ALCALDIA DE EJEMPLO (la condición va hasta 2027-12-31)"
+                    }
+                  ],
+                  "incompletas": [],
+                  "avisos": [],
+                  "consultas": {
+                    "listas": {
+                      "status": "ok",
+                      "data": {
+                        "tieneCoincidencias": false,
+                        "descripcion": "No aparece en ninguna de las 7 listas (1 homónimo descartado por documento)",
+                        "totalCoincidencias": 0,
+                        "totalDescartadas": 1,
+                        "listas": [
+                          {
+                            "lista": "onu",
+                            "nombre": "Consejo de Seguridad de la ONU",
+                            "estado": "ok",
+                            "encontrado": false,
+                            "actualizada": "2026-07-24T15:04:05.000Z"
+                          },
+                          {
+                            "lista": "ue",
+                            "nombre": "Unión Europea, sanciones financieras",
+                            "estado": "ok",
+                            "encontrado": false,
+                            "actualizada": "2026-07-24T15:04:05.000Z"
+                          },
+                          {
+                            "lista": "ofac",
+                            "nombre": "OFAC, Tesoro de Estados Unidos (SDN y consolidadas)",
+                            "estado": "ok",
+                            "encontrado": false,
+                            "actualizada": "2026-07-24T15:04:05.000Z"
+                          },
+                          {
+                            "lista": "uk",
+                            "nombre": "Reino Unido, UK Sanctions List",
+                            "estado": "ok",
+                            "encontrado": false,
+                            "actualizada": "2026-07-24T15:04:05.000Z"
+                          },
+                          {
+                            "lista": "fbi",
+                            "nombre": "Buscados por el FBI",
+                            "estado": "ok",
+                            "encontrado": false,
+                            "actualizada": "2026-07-24T15:04:05.000Z"
+                          },
+                          {
+                            "lista": "dea",
+                            "nombre": "Fugitivos de la DEA",
+                            "estado": "ok",
+                            "encontrado": false,
+                            "actualizada": "2026-07-24T15:04:05.000Z"
+                          },
+                          {
+                            "lista": "europol",
+                            "nombre": "Los más buscados de Europol",
+                            "estado": "ok",
+                            "encontrado": false,
+                            "actualizada": "2026-07-24T15:04:05.000Z"
+                          }
+                        ],
+                        "coincidencias": [
+                          {
+                            "lista": "ofac",
+                            "vinculante": false,
+                            "identidad": "otro_documento",
+                            "tipo": "persona",
+                            "nombre": "PEREZ GOMEZ, Juan",
+                            "coincidencia": 1,
+                            "programas": [
+                              "SDNT"
+                            ],
+                            "documentos": [
+                              "Cedula 10000001"
+                            ],
+                            "fechasNacimiento": [
+                              "01 Jan 1950"
+                            ],
+                            "delitos": []
+                          }
+                        ]
+                      },
+                      "cost": 2
+                    },
+                    "pep": {
+                      "status": "warn",
+                      "data": {
+                        "esPep": true,
+                        "descripcion": "Figura como Persona Expuesta Políticamente en el registro nacional",
+                        "buscadoPor": "documento",
+                        "cargos": [
+                          {
+                            "cargo": "SECRETARIO DE DESPACHO",
+                            "entidad": "ALCALDIA DE EJEMPLO",
+                            "fechaVinculacion": "2024-01-01",
+                            "fechaDesvinculacion": "2025-12-31",
+                            "condicionHasta": "2027-12-31",
+                            "vigente": true
+                          }
+                        ],
+                        "posibles": [],
+                        "registroActualizado": "2026-07-24T15:04:05.000Z"
+                      },
+                      "cost": 1
+                    },
+                    "disciplinario": {
+                      "status": "ok",
+                      "data": {
+                        "documento": "1020304050",
+                        "tipoDocumento": "Cédula de ciudadanía",
+                        "nombre": "JUAN CARLOS PEREZ GOMEZ",
+                        "tieneAntecedentes": false,
+                        "descripcion": "No registra sanciones ni inhabilidades vigentes",
+                        "anotaciones": [],
+                        "totalAnotaciones": 0,
+                        "inhabilitadoHasta": "",
+                        "certificadoNumero": "304326366",
+                        "fechaExpedicion": "23 de diciembre del 2026"
+                      },
+                      "cost": 1
+                    },
+                    "fiscal": {
+                      "status": "ok",
+                      "data": {
+                        "documento": "1020304050",
+                        "tipoDocumento": "Cédula de Ciudadanía",
+                        "tieneAntecedentes": false,
+                        "descripcion": "No se encuentra reportado como responsable fiscal",
+                        "codigoVerificacion": "1020304050261223095647",
+                        "fechaConsulta": "miércoles 23 de diciembre de 2026 09:56:47"
+                      },
+                      "cost": 1
+                    },
+                    "judicial": {
+                      "status": "ok",
+                      "data": {
+                        "documento": "1020304050",
+                        "nombre": "PEREZ GOMEZ JUAN CARLOS",
+                        "tipoDocumento": "Cédula de Ciudadanía",
+                        "tieneAntecedentes": false,
+                        "descripcion": "No tiene asuntos pendientes con las autoridades judiciales",
+                        "anotaciones": [],
+                        "fechaConsulta": "23/12/2026 10:04:05 AM"
+                      },
+                      "cost": 2
+                    }
+                  },
+                  "representanteLegal": null,
+                  "pdf": {
+                    "tipo": "constancia",
+                    "url": "https://placapi.com/api/certificados/Sr2lA7fT9kQ4mW1xZ6cV8bN3pL5jH0gD",
+                    "expiraEn": "2026-12-26T15:04:05.000Z",
+                    "nombreArchivo": "constancia-sarlaft-1020304050.pdf",
+                    "bytes": 7214,
+                    "sha256": "7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e"
+                  },
+                  "fetchedAt": "2026-07-24T15:04:05.000Z",
+                  "mode": "live",
+                  "cost": 7
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Cuerpo inválido: placa o documento con formato incorrecto (code: bad_request)."
+          },
+          "401": {
+            "description": "No autenticado o API key inválida (code: unauthorized)."
+          },
+          "402": {
+            "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
+          },
+          "404": {
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -8516,8 +8842,8 @@
         "tags": [
           "Certificados en PDF"
         ],
-        "description": "Las cinco verificaciones de antecedentes de una persona por cédula en **una sola llamada**, cada una con su **PDF para ver o descargar**: disciplinarios (Procuraduría), fiscales (Contraloría), judiciales (Policía Nacional) y las listas de sanciones de **OFAC** y de la **ONU**. Procuraduría y Contraloría entregan el **certificado original** que expide la entidad (`pdf.tipo: \"oficial\"`), con su número o código de verificación. La Policía, OFAC y la ONU no expiden documento: para ellas el PDF es una **constancia de consulta** que emite PlacApi (`pdf.tipo: \"constancia\"`) y dice que no reemplaza un certificado de la entidad. Basta con el documento: el nombre para buscar en OFAC y ONU se toma del registro, y se busca también en variantes cortas (primer nombre y apellidos) para que no se escape alguien listado con menos nombres; si mandas `nombre`, se usa ese. `consultas` permite pedir solo algunas. **Cobro por consulta: 2 créditos con resultado y PDF, 1 con resultado sin PDF, 0 si falla o no aplica** — 10 créditos las cinco completas, y la respuesta declara el total en `cost`. Tarda lo que la consulta más lenta: la Procuraduría expide el certificado en unos 7 s con el registro sano y hasta 140 s en un bache. Costo: 10 créditos por consulta con datos.",
-        "x-credits": 10,
+        "description": "Las cinco verificaciones de antecedentes de una persona por cédula en **una sola llamada**, cada una con su **PDF para ver o descargar**: disciplinarios (Procuraduría), fiscales (Contraloría), judiciales (Policía Nacional) y las listas de sanciones de **OFAC** y de la **ONU**. Procuraduría y Contraloría entregan el **certificado original** que expide la entidad (`pdf.tipo: \"oficial\"`), con su número o código de verificación. La Policía, OFAC y la ONU no expiden documento: para ellas el PDF es una **constancia de consulta** que emite PlacApi (`pdf.tipo: \"constancia\"`) y dice que no reemplaza un certificado de la entidad. Basta con el documento: el nombre para buscar en OFAC y ONU se toma del registro, y se busca también en variantes cortas (primer nombre y apellidos) para que no se escape alguien listado con menos nombres; si mandas `nombre`, se usa ese. `consultas` permite pedir solo algunas. **Cobro por consulta: con resultado y PDF, 2 créditos cada una de `disciplinario`, `fiscal` y `judicial`, y 1 crédito cada lista (`ofac`, `onu`); 1 con resultado sin PDF, 0 si falla o no aplica**: 8 créditos las cinco completas, y la respuesta declara el total en `cost`. Tarda lo que la consulta más lenta: la Procuraduría expide el certificado en unos 7 s con el registro sano y hasta 140 s en un bache. Costo: 8 créditos por consulta con datos.",
+        "x-credits": 8,
         "security": [
           {
             "ApiKeyAuth": []
@@ -8554,7 +8880,7 @@
                   "nombre": {
                     "type": "string",
                     "example": "JUAN PEREZ GOMEZ",
-                    "description": "Nombre completo para OFAC y ONU. OPCIONAL si mandas el documento: sin él se toma el del registro. Obligatorio si solo pides `ofac` u `onu`."
+                    "description": "Nombre completo para OFAC y ONU, en alfabeto latino. OPCIONAL si mandas el documento: sin él se toma el del registro. Obligatorio si solo pides `ofac` u `onu`."
                   },
                   "consultas": {
                     "type": "array",
@@ -8698,7 +9024,7 @@
                         "bytes": 5123,
                         "sha256": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2"
                       },
-                      "cost": 2
+                      "cost": 1
                     },
                     "onu": {
                       "status": "ok",
@@ -8719,12 +9045,12 @@
                         "bytes": 5011,
                         "sha256": "e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6"
                       },
-                      "cost": 2
+                      "cost": 1
                     }
                   },
                   "fetchedAt": "2026-07-24T15:04:05.000Z",
                   "mode": "live",
-                  "cost": 10
+                  "cost": 8
                 }
               }
             }
@@ -8739,7 +9065,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -8861,7 +9187,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -9001,7 +9327,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -9163,7 +9489,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -9277,7 +9603,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -9375,7 +9701,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -9473,7 +9799,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -9596,7 +9922,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -9731,7 +10057,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -9850,7 +10176,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -9972,7 +10298,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -10094,7 +10420,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -10200,7 +10526,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -10376,7 +10702,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -10501,7 +10827,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -10608,7 +10934,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -10691,7 +11017,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -10774,7 +11100,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -10912,7 +11238,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -11012,7 +11338,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -11117,7 +11443,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -11225,7 +11551,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -11333,7 +11659,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -11423,7 +11749,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -11545,7 +11871,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -11673,7 +11999,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -11804,7 +12130,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "La fuente oficial respondió y no hay datos para la consulta. No reintentar: el resultado sería el mismo. code: propietario_no_coincide (el documento no es de un propietario activo del vehículo), vehiculo_no_registrado (el vehículo no tiene información registrada) o consulta_sin_resultado. Cada uno de esos códigos trae 10 consultas sin resultado gratis por mes y cuenta, con cuotas independientes; a partir de la 11 de ese código cobra como una consulta normal. Repetir una que ya salió sin resultado no cobra durante 24 horas (se responde de caché con fromCache: true). El body trae charged (si esta consulta cobró) y freeNoResultsLeft (cuántas gratis quedan en el mes para ESE código)."
+            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."

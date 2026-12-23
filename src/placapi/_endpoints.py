@@ -25,7 +25,7 @@ ENDPOINTS: Dict[str, Endpoint] = {
         '/consulta-full',
         'Consulta full (todo en uno)',
         'Reporte completo',
-        3,
+        4,
         ('placa', 'docType', 'docNumber'),
     ),
     'consulta': Endpoint(
@@ -455,11 +455,18 @@ ENDPOINTS: Dict[str, Endpoint] = {
         1,
         (),
     ),
+    'sarlaft': Endpoint(
+        '/sarlaft',
+        'Verificación SARLAFT',
+        'Empresas y Estado',
+        7,
+        (),
+    ),
     'certificado-antecedentes': Endpoint(
         '/certificado-antecedentes',
         'Certificados de antecedentes en PDF',
         'Certificados en PDF',
-        10,
+        8,
         (),
     ),
     'certificado-tecnomecanica': Endpoint(

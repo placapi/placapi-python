@@ -209,7 +209,7 @@ El catálogo y el costo de cada endpoint también vienen en el paquete:
 ```python
 from placapi import ENDPOINTS
 
-ENDPOINTS["consulta-full"].credits   # 3
+ENDPOINTS["consulta-full"].credits   # 4
 ENDPOINTS["consulta"].required       # ('placa', 'docType', 'docNumber')
 ```
 
@@ -217,7 +217,7 @@ ENDPOINTS["consulta"].required       # ('placa', 'docType', 'docNumber')
 
 <!-- endpoints:inicio -->
 
-Generada desde el OpenAPI 1.0.0 de producción (89 endpoints). Créditos según `x-credits`.
+Generada desde el OpenAPI 1.0.0 de producción (90 endpoints). Créditos según `x-credits`.
 
 ### Colombia
 
@@ -231,7 +231,7 @@ Generada desde el OpenAPI 1.0.0 de producción (89 endpoints). Créditos según 
 
 | Endpoint | Qué devuelve | Créditos | Campos obligatorios | En Python |
 |---|---|---|---|---|
-| `consulta-full` | Consulta full (todo en uno) | 3 | `placa`, `docType`, `docNumber` | `consulta_full()` |
+| `consulta-full` | Consulta full (todo en uno) | 4 | `placa`, `docType`, `docNumber` | `consulta_full()` |
 
 #### Vehículo (RUNT)
 
@@ -311,13 +311,14 @@ Generada desde el OpenAPI 1.0.0 de producción (89 endpoints). Créditos según 
 
 | Endpoint | Qué devuelve | Créditos | Campos obligatorios | En Python |
 |---|---|---|---|---|
-| `certificado-antecedentes` | Certificados de antecedentes en PDF | 10 | — | `call("certificado-antecedentes", …)` |
+| `certificado-antecedentes` | Certificados de antecedentes en PDF | 8 | — | `call("certificado-antecedentes", …)` |
 | `certificado-tecnomecanica` | Certificado de tecnomecánica en PDF | 2 | `placa`, `docType`, `docNumber` | `call("certificado-tecnomecanica", …)` |
 
 #### Empresas y Estado
 
 | Endpoint | Qué devuelve | Créditos | Campos obligatorios | En Python |
 |---|---|---|---|---|
+| `sarlaft` | Verificación SARLAFT | 7 | — | `call("sarlaft", …)` |
 | `secop` | Contratación estatal (SECOP II) | 1 | — | `call("secop", …)` |
 | `rama-judicial` | Procesos judiciales | 1 | — | `call("rama-judicial", …)` |
 | `sigep` | Declaraciones de bienes y rentas | 1 | — | `call("sigep", …)` |
@@ -417,7 +418,7 @@ PlacApi(
 ## Créditos
 
 Cada consulta cuesta los créditos de su endpoint (columna «Créditos» de la tabla: 1 la mayoría,
-3 la `consulta_full`) y se cobra cuando devuelve datos. Un 502 de la fuente no consume créditos.
+4 la `consulta_full`, o 3 si tu cuenta es anterior al 24 de diciembre de 2026) y se cobra cuando devuelve datos. Un 502 de la fuente no consume créditos.
 Los créditos se compran por adelantado, no vencen y no hay mensualidad:
 <https://placapi.com/comprar>.
 

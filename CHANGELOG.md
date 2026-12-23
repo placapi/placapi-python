@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.1.1
+
+- Endpoint nuevo en el catálogo: `sarlaft` (listas de sanciones, PEP y antecedentes de una contraparte
+  en una llamada), con `call("sarlaft", …)`.
+- Costos al día: `consulta-full` 4 créditos (3 si tu cuenta es anterior al 24 de diciembre de 2026) y
+  `certificado-antecedentes` 8.
+
 ## 0.1.0
 
 - Primera versión: cliente `PlacApi` sobre `urllib.request`, sin dependencias.
