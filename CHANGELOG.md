@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.1.3
+
+- `notificaciones-internacionales` (notificaciones rojas de INTERPOL por nombre) ya está disponible:
+  `call("notificaciones-internacionales", nombres="…", apellidos="…")`, 1 crédito.
+- Catálogo al día con el OpenAPI vigente.
+
 ## 0.1.2
 
 - Endpoints nuevos en el catálogo: `vehiculo-mx` (ficha de un vehículo mexicano por placa) y `soat-mx`

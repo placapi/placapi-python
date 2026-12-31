@@ -131,6 +131,10 @@
     {
       "url": "https://placapi.com/api",
       "description": "Producción"
+    },
+    {
+      "url": "https://sandbox.placapi.com/api",
+      "description": "Sandbox: mismas rutas y misma API key, datos de prueba fijos (otro dato da 404), nunca cobra"
     }
   ],
   "paths": {
@@ -254,6 +258,8 @@
                       "chasis": "9GAJC6915FB040270",
                       "vin": "9GAJC6915FB040270",
                       "fechaMatricula": "15/03/2023",
+                      "fechaRegistro": "2023-03-15T16:43:41.000-05:00",
+                      "diasMatriculado": 1227,
                       "organismoTransito": "SECRETARIA DISTRITAL DE MOVILIDAD DE BOGOTA",
                       "estado": "activo",
                       "clase": "CAMIONETA",
@@ -324,7 +330,9 @@
                     "data": {
                       "vigente": true,
                       "exento": false,
+                      "enDisputa": false,
                       "fechaPrimeraRevision": null,
+                      "fechaPrimeraRevisionMax": null,
                       "cda": "CDA FONTIBON S.A.S",
                       "fechaExpedicion": "22/09/2025",
                       "fechaVencimiento": "22/09/2026",
@@ -391,21 +399,28 @@
                         {
                           "anio": 2024,
                           "valor": 412000,
-                          "pagado": true
+                          "pagado": true,
+                          "fechaLimite": null
                         },
                         {
                           "anio": 2025,
                           "valor": 438000,
-                          "pagado": true
+                          "pagado": true,
+                          "fechaLimite": null
                         },
                         {
                           "anio": 2026,
                           "valor": 465000,
-                          "pagado": false
+                          "pagado": false,
+                          "fechaLimite": null
                         }
                       ],
-                      "totalPendiente": 465000
+                      "totalPendiente": 465000,
+                      "vigenciasAdeudadas": [
+                        2026
+                      ]
                     },
+                    "resultado": "con_deuda",
                     "portalUrl": "https://www.haciendabogota.gov.co/es/sdh/pagos-impuesto-vehiculos"
                   },
                   "fasecolda": {
@@ -424,6 +439,11 @@
                         "max": 109100000
                       },
                       "clase": "CAMIONETA PASAJ.",
+                      "categoria": "LIVIANO PASAJEROS",
+                      "tipologia": "UTILITARIO DEPORTIVO 4X4",
+                      "combustible": "GASOLINA",
+                      "transmision": "4X4",
+                      "cilindraje": 2488,
                       "versionesConsideradas": 1,
                       "codigosAlternos": [],
                       "valoresPorAnio": [
@@ -498,6 +518,11 @@
                       "ciudad": "Bogotá",
                       "departamento": "Bogotá D.C."
                     },
+                    "festivo": {
+                      "hoy": null,
+                      "maniana": null
+                    },
+                    "deteccionServicio": "bd",
                     "data": [
                       {
                         "ciudad": "Bogotá",
@@ -562,6 +587,9 @@
                       "fullName": "J**N P***Z",
                       "driverStatus": "ACTIVO",
                       "citizenStatus": "ACTIVA",
+                      "inscriptionNumber": "20310213",
+                      "inscriptionDate": "08/02/2021",
+                      "consultationDateTime": "11/07/2026",
                       "totalLicenses": "1",
                       "licenses": [
                         {
@@ -571,13 +599,35 @@
                           "otExpide": "INSTITUTO DE MOVILIDAD",
                           "expeditionDate": "23/04/2025",
                           "dueDate": "23/04/2035",
-                          "restrictions": null
+                          "examExpirationDate": null,
+                          "restrictions": null,
+                          "authorityTransit": null,
+                          "resolutionNumber": null,
+                          "startDateSuspension": null,
+                          "endDateSuspension": null,
+                          "substratum": "1020304050"
                         }
                       ],
                       "infractions": {
                         "tieneMultas": "NO",
                         "nroPazYSalvo": "885466652067"
-                      }
+                      },
+                      "requests": [],
+                      "aptitudeCertificates": [],
+                      "medicalCertificates": [],
+                      "sicovRequests": [],
+                      "ANSVpayments": [],
+                      "identityValidationAttempts": {
+                        "estadoUsuario": "ACTIVO",
+                        "fechaDesbloqueo": null,
+                        "validaciones": []
+                      },
+                      "identityValidationRequests": {
+                        "estadoUsuario": "ACTIVO",
+                        "fechaDesbloqueo": null,
+                        "validaciones": []
+                      },
+                      "transitTaxes": {}
                     },
                     "mode": "live",
                     "fetchedAt": "2026-07-24T15:04:05.000Z"
@@ -769,7 +819,7 @@
                       {
                         "entidadExpideSoat": "SBS SEGUROS",
                         "estado": "VIGENTE",
-                        "estadoSoat": "VIGENTE",
+                        "estadoSoat": "EMITIDA",
                         "fechaExpediSoat": "20/09/2025",
                         "fechaExpedicion": "20/09/2025",
                         "fechaVencimiento": "19/09/2026",
@@ -1104,7 +1154,7 @@
                       {
                         "entidadExpideSoat": "SBS SEGUROS",
                         "estado": "VIGENTE",
-                        "estadoSoat": "VIGENTE",
+                        "estadoSoat": "EMITIDA",
                         "fechaExpediSoat": "20/09/2025",
                         "fechaExpedicion": "20/09/2025",
                         "fechaVencimiento": "19/09/2026",
@@ -1434,7 +1484,7 @@
         "tags": [
           "Consulta solo con la placa"
         ],
-        "description": "Consulta vehicular del RUNT (Registro Único Nacional de Tránsito) por placa SOLA, sin el documento del propietario, con la MISMA respuesta que `/api/consulta`: el mismo JSON (`data`, `mode`, `fetchedAt`) y la misma ficha del registro —`informacionGeneral` con sus ≈48 campos (marca, línea, modelo, clase, carrocería, color, cilindraje, combustible, servicio, motor, chasis, VIN, licencia de tránsito, estado, organismo, fecha de matrícula, ejes, pasajeros, peso, puertas…), `datosTecnicos`, el histórico de SOAT y de tecnomecánica, pólizas de responsabilidad civil, tarjeta de operación, blindaje, solicitudes, garantías mobiliarias, limitaciones a la propiedad, normalización y los acordeones de cola larga (desintegración, póliza de caución, registro inicial, DIJIN, GPS, repotenciado, permisos PCR)—. Quien ya integró `/api/consulta` usa el mismo parser. Única diferencia: `data.documentNumber` llega en null, porque no se envía documento. `data.precioSoat` es lo que cuesta hoy el SOAT anual de ese vehículo, en pesos: la tarifa máxima que fija la Superintendencia Financiera para su categoría (clase, servicio, cilindraje, edad, carga y pasajeros), con la contribución y la tasa del registro incluidas. No es lo que se pagó por las pólizas de `data.soat`, y llega en null si la categoría no se puede determinar o si el vehículo es eléctrico o dedicado a gas, que pagan con descuento de ley. Recibe solo la placa y devuelve la ficha completa en casi todos los vehículos. En menos del 0,1% de las placas, casi siempre vehículos viejos sin VIN ni revisiones técnico-mecánicas registradas, la respuesta trae lo que tiene el registro —la identificación del vehículo y sus SOAT y revisiones más recientes— y llega en null todo lo que no se pudo leer (`datosTecnicos`, limitaciones, garantías y las demás secciones): null significa «no consultado», nunca «no tiene». Una placa sin registro: 404 `vehiculo_no_registrado`; el registro sin responder: 502 `source_error`, sin cobro y reintentable. En `sandbox.placapi.com` responde a cualquier API key sin cobrar, solo con las placas de prueba (otra placa: 400 `placa_fuera_de_sandbox` con la lista). Cuesta 10 créditos por consulta con datos; una placa sin registro cuesta 1, y solo pasados los sin-resultado gratis del mes. Costo: 10 créditos por consulta con datos.",
+        "description": "Consulta vehicular del RUNT (Registro Único Nacional de Tránsito) por placa SOLA, sin el documento del propietario, con la MISMA respuesta que `/api/consulta`: el mismo JSON (`data`, `mode`, `fetchedAt`) y la misma ficha del registro —`informacionGeneral` con sus ≈48 campos (marca, línea, modelo, clase, carrocería, color, cilindraje, combustible, servicio, motor, chasis, VIN, licencia de tránsito, estado, organismo, fecha de matrícula, ejes, pasajeros, peso, puertas…), `datosTecnicos`, el histórico de SOAT y de tecnomecánica, pólizas de responsabilidad civil, tarjeta de operación, blindaje, solicitudes, garantías mobiliarias, limitaciones a la propiedad, normalización y los acordeones de cola larga (desintegración, póliza de caución, registro inicial, DIJIN, GPS, repotenciado, permisos PCR)—. Quien ya integró `/api/consulta` usa el mismo parser. Única diferencia: `data.documentNumber` llega en null, porque no se envía documento. `data.precioSoat` es lo que cuesta hoy el SOAT anual de ese vehículo, en pesos: la tarifa máxima que fija la Superintendencia Financiera para su categoría (clase, servicio, cilindraje, edad, carga y pasajeros), con la contribución y la tasa del registro incluidas. No es lo que se pagó por las pólizas de `data.soat`, y llega en null si la categoría no se puede determinar o si el vehículo es eléctrico o dedicado a gas, que pagan con descuento de ley. Recibe solo la placa y devuelve la ficha completa en casi todos los vehículos. En menos del 0,1% de las placas, casi siempre vehículos viejos sin VIN ni revisiones técnico-mecánicas registradas, la respuesta trae lo que tiene el registro —la identificación del vehículo y sus SOAT y revisiones más recientes— y llega en null todo lo que no se pudo leer (`datosTecnicos`, limitaciones, garantías y las demás secciones): null significa «no consultado», nunca «no tiene». Una placa sin registro: 404 `vehiculo_no_registrado`; el registro sin responder: 502 `source_error`, sin cobro y reintentable. Se prueba sin cobro en `sandbox.placapi.com` con tu misma API key, con placas de prueba fijas para cada respuesta posible. Cuesta 10 créditos por consulta con datos; una placa sin registro cuesta 1, y solo pasados los sin-resultado gratis del mes. Costo: 10 créditos por consulta con datos.",
         "x-credits": 10,
         "security": [
           {
@@ -1546,7 +1596,7 @@
                       {
                         "entidadExpideSoat": "SBS SEGUROS",
                         "estado": "VIGENTE",
-                        "estadoSoat": "VIGENTE",
+                        "estadoSoat": "EMITIDA",
                         "fechaExpediSoat": "20/09/2025",
                         "fechaExpedicion": "20/09/2025",
                         "fechaVencimiento": "19/09/2026",
@@ -1718,6 +1768,8 @@
                         "codigo": "C14",
                         "estado": "pendiente",
                         "valor": 522700,
+                        "departamento": "BOGOTÁ D.C.",
+                        "estadoCartera": "Pendiente de pago",
                         "tipo": "comparendo",
                         "placa": "ABC123",
                         "asociadaDocumento": true,
@@ -1731,13 +1783,20 @@
                         "codigo": "C02",
                         "estado": "pendiente",
                         "valor": 522700,
+                        "departamento": "BOGOTÁ D.C.",
+                        "estadoCartera": "Cobro coactivo",
                         "tipo": "resolucion",
                         "placa": "ABC123",
                         "asociadaDocumento": false,
                         "asociadaPlaca": true
                       }
                     ],
-                    "acuerdosPago": 0
+                    "acuerdosPago": 0,
+                    "acuerdos": [],
+                    "pazSalvo": false,
+                    "suspendida": false,
+                    "cancelada": false,
+                    "cursos": 0
                   },
                   "mode": "live",
                   "fetchedAt": "2026-07-24T15:04:05.000Z"
@@ -2682,17 +2741,20 @@
                       {
                         "anio": 2024,
                         "valor": 34000,
-                        "pagado": true
+                        "pagado": true,
+                        "fechaLimite": null
                       },
                       {
                         "anio": 2025,
                         "valor": 305000,
-                        "pagado": true
+                        "pagado": true,
+                        "fechaLimite": null
                       },
                       {
                         "anio": 2026,
                         "valor": 0,
-                        "pagado": false
+                        "pagado": false,
+                        "fechaLimite": null
                       }
                     ],
                     "totalPendiente": 0,
@@ -2830,7 +2892,8 @@
                     }
                   },
                   "mode": "live",
-                  "fetchedAt": "2026-07-24T15:04:05.000Z"
+                  "fetchedAt": "2026-07-24T15:04:05.000Z",
+                  "cost": 1
                 }
               }
             }
@@ -2944,6 +3007,11 @@
                       "max": 109100000
                     },
                     "clase": "CAMIONETA PASAJ.",
+                    "categoria": "LIVIANO PASAJEROS",
+                    "tipologia": "UTILITARIO DEPORTIVO 4X4",
+                    "combustible": "GASOLINA",
+                    "transmision": "4X4",
+                    "cilindraje": 2488,
                     "versionesConsideradas": 1,
                     "codigosAlternos": [],
                     "valoresPorAnio": [
@@ -3099,6 +3167,11 @@
                       "max": 109100000
                     },
                     "clase": "CAMIONETA PASAJ.",
+                    "categoria": "LIVIANO PASAJEROS",
+                    "tipologia": "UTILITARIO DEPORTIVO 4X4",
+                    "combustible": "GASOLINA",
+                    "transmision": "4X4",
+                    "cilindraje": 2488,
                     "versionesConsideradas": 1,
                     "codigosAlternos": [],
                     "valoresPorAnio": [
@@ -3272,6 +3345,11 @@
                       "max": 109100000
                     },
                     "clase": "CAMIONETA PASAJ.",
+                    "categoria": "LIVIANO PASAJEROS",
+                    "tipologia": "UTILITARIO DEPORTIVO 4X4",
+                    "combustible": "GASOLINA",
+                    "transmision": "4X4",
+                    "cilindraje": 2488,
                     "versionesConsideradas": 1,
                     "codigosAlternos": [],
                     "valoresPorAnio": [
@@ -3883,7 +3961,7 @@
         "tags": [
           "Vehículo (RUNT)"
         ],
-        "description": "Accidentes de tránsito registrados por la autoridad de movilidad de Bogotá (informes IPAT) de un vehículo, por placa: fecha, gravedad (`SOLO DAÑOS`, `CON HERIDOS`, `CON MUERTOS`), número de formulario y código del informe, más recientes primero, con `gravedadMaxima` como resumen. Complementa a `/api/perdida-total`: esa fuente solo ve reclamaciones de vehículos asegurados y de mayor cuantía, mientras este registro incluye los choques sin heridos y no exige que el vehículo esté asegurado — a cambio cubre únicamente Bogotá. Una placa sin registros devuelve `totalAccidentes: 0` y cobra: «no registra accidentes» es una respuesta definitiva. `status` es danger con heridos o muertos, warn con solo daños y ok sin registros. Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
+        "description": "Accidentes de tránsito registrados por la autoridad de movilidad de Bogotá (informes IPAT) de un vehículo, por placa: fecha, gravedad (`SOLO DAÑOS`, `CON HERIDOS`, `CON MUERTOS`), número de formulario y código del informe, más recientes primero, con `gravedadMaxima` como resumen. Cada accidente trae además `tipoAccidente` (choque, atropello, volcamiento…), `direccion`, `barrio`, `localidad`, `latitud`, `longitud` y `vehiculosInvolucrados` (clase, servicio, modalidad y si se fue del lugar, sin placas); lo que el registro no tiene llega en `null`, y `detalleDisponible: false` avisa que ese detalle no se pudo consultar completo. Complementa a `/api/perdida-total`: esa fuente solo ve reclamaciones de vehículos asegurados y de mayor cuantía, mientras este registro incluye los choques sin heridos y no exige que el vehículo esté asegurado — a cambio cubre únicamente Bogotá. Una placa sin registros devuelve `totalAccidentes: 0` y cobra: «no registra accidentes» es una respuesta definitiva. `status` es danger con heridos o muertos, warn con solo daños y ok sin registros. Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
         "x-credits": 1,
         "security": [
           {
@@ -3936,21 +4014,63 @@
                         "fechaTexto": "VIERNES, 15 MARZO 2019 06:00 AM",
                         "gravedad": "CON HERIDOS",
                         "formulario": "11036135",
-                        "ipat": "A000966585"
+                        "ipat": "A000966585",
+                        "tipoAccidente": "CHOQUE",
+                        "direccion": "KR 53-CL 134D 2",
+                        "barrio": "SAN JOSE DEL PRADO",
+                        "localidad": "SUBA",
+                        "latitud": 4.722296,
+                        "longitud": -74.05756,
+                        "vehiculosInvolucrados": [
+                          {
+                            "clase": "MOTOCICLETA",
+                            "servicio": "PARTICULAR",
+                            "modalidad": null,
+                            "enFuga": false
+                          },
+                          {
+                            "clase": "CAMIONETA",
+                            "servicio": "PUBLICO",
+                            "modalidad": "CARGA-PESADA",
+                            "enFuga": false
+                          }
+                        ]
                       },
                       {
                         "fecha": "2012-09-13",
                         "fechaTexto": "JUEVES, 13 SEPTIEMBRE 2012 08:20 AM",
                         "gravedad": "SOLO DAÑOS",
                         "formulario": "998877",
-                        "ipat": "A000000000"
+                        "ipat": "A000000000",
+                        "tipoAccidente": null,
+                        "direccion": null,
+                        "barrio": null,
+                        "localidad": null,
+                        "latitud": null,
+                        "longitud": null,
+                        "vehiculosInvolucrados": [
+                          {
+                            "clase": "AUTOMOVIL",
+                            "servicio": "PARTICULAR",
+                            "modalidad": null,
+                            "enFuga": false
+                          },
+                          {
+                            "clase": "AUTOMOVIL",
+                            "servicio": null,
+                            "modalidad": null,
+                            "enFuga": true
+                          }
+                        ]
                       }
                     ],
                     "fuente": "Accidentes de tránsito reportados por la autoridad de tránsito de Bogotá",
-                    "cobertura": "Solo accidentes ocurridos en Bogotá; no cubre otras ciudades. Incluye choques sin heridos (solo daños)."
+                    "cobertura": "Solo accidentes ocurridos en Bogotá; no cubre otras ciudades. Incluye choques sin heridos (solo daños).",
+                    "detalleDisponible": true
                   },
                   "mode": "live",
-                  "fetchedAt": "2026-07-24T15:04:05.000Z"
+                  "fetchedAt": "2026-07-24T15:04:05.000Z",
+                  "cost": 1
                 }
               }
             }
@@ -4566,6 +4686,7 @@
               "application/json": {
                 "example": {
                   "source": "identidad-br",
+                  "portalUrl": "https://certidoes.apps.tcu.gov.br/emitir-certidao-contas-julgadas-irregulares",
                   "status": "ok",
                   "data": {
                     "documento": "52998224725",
@@ -4671,6 +4792,7 @@
               "application/json": {
                 "example": {
                   "source": "identidad",
+                  "portalUrl": "https://www.gob.mx/curp/",
                   "status": "ok",
                   "data": {
                     "documento": "GARC850101HDFRRL05",
@@ -4772,6 +4894,7 @@
               "application/json": {
                 "example": {
                   "source": "cedulaProfesionalMx",
+                  "portalUrl": "https://cedulaprofesional.sep.gob.mx/",
                   "status": "ok",
                   "data": {
                     "cedula": "0000000",
@@ -4888,6 +5011,7 @@
               "application/json": {
                 "example": {
                   "source": "ineMx",
+                  "portalUrl": "https://data.finanzas.cdmx.gob.mx/formato_lc/validacionINE",
                   "status": "ok",
                   "data": {
                     "documento": "000000000",
@@ -4990,6 +5114,7 @@
               "application/json": {
                 "example": {
                   "source": "identidad",
+                  "portalUrl": "https://licencias.mtc.gob.pe/",
                   "status": "ok",
                   "data": {
                     "documento": "00000000",
@@ -5096,6 +5221,7 @@
               "application/json": {
                 "example": {
                   "source": "empresaPe",
+                  "portalUrl": "https://bus-personas-juridicas.sunarp.gob.pe/bus-personas-juridicas/",
                   "status": "ok",
                   "data": {
                     "consulta": {
@@ -5190,6 +5316,7 @@
               "application/json": {
                 "example": {
                   "source": "identidad",
+                  "portalUrl": "https://www2.sii.cl/stc/",
                   "status": "ok",
                   "data": {
                     "pais": "CL",
@@ -5521,8 +5648,8 @@
                 "properties": {
                   "placa": {
                     "type": "string",
-                    "example": "TST123",
-                    "description": "Placa chilena con o sin guion: `TST123`, `PD-9787`, `AB1234`, `1234AB`. Se normaliza y valida antes de reservar crédito. Alias: `ppu`, `plate`."
+                    "example": "TSTT12",
+                    "description": "Placa chilena con o sin guion: `TSTT12`, `PD-9787`, `AB1234`, `1234AB`. Se normaliza y valida antes de reservar crédito. Alias: `ppu`, `plate`."
                   },
                   "refresh": {
                     "type": "boolean",
@@ -5532,7 +5659,7 @@
                 }
               },
               "example": {
-                "placa": "TST123"
+                "placa": "TSTT12"
               }
             }
           }
@@ -5544,10 +5671,11 @@
               "application/json": {
                 "example": {
                   "source": "vehiculo",
+                  "portalUrl": "https://apps.mtt.cl/consultaweb/",
                   "status": "ok",
                   "data": {
                     "pais": "CL",
-                    "placa": "TST123",
+                    "placa": "TSTT12",
                     "enRegistro": true,
                     "region": "13",
                     "anioFabricacion": "2013",
@@ -8302,7 +8430,7 @@
         "tags": [
           "Antecedentes de personas"
         ],
-        "description": "Antecedentes de medidas correctivas de la Policía Nacional por documento: si la persona tiene medidas correctivas pendientes por cumplir en el Registro Nacional de Medidas Correctivas (**RNMC**), creado por la **Ley 1801 de 2016**, el Código Nacional de Seguridad y Convivencia Ciudadana. Son las sanciones por comportamientos contrarios a la convivencia —riñas, consumo en espacio público, porte de armas blancas, ruido— y quedan pendientes hasta que la persona paga la multa o cumple la medida pedagógica. **No es lo mismo que `/api/antecedentes-judiciales`**: aquél son asuntos pendientes con autoridades JUDICIALES y éste sanciones de POLICÍA; una persona limpia en uno puede no estarlo en el otro, así que una verificación seria consulta los dos. Devuelve el veredicto, el nombre completo del titular **sin enmascarar** (solo con cédula de ciudadanía: con los demás tipos el certificado no lo trae y `nombre` viene vacío), el número de registro con el que se verifica el certificado ante la Policía —ese número lo imprime la Policía solo en el certificado SIN medidas; cuando el certificado trae medidas, ese campo viene vacío— y el texto oficial literal, listo para mostrar o imprimir. Con cédula de ciudadanía (`CC`) requiere la **fecha de expedición** del documento: la exige la fuente para autenticar, no nosotros. Con cédula de extranjería, tarjeta de identidad, pasaporte, PPT o PEP el registro no la pide: la que llegue se ignora. El registro no tiene PPT ni PEP; esos dos se consultan como documento de identificación extranjero y como cédula de extranjería, y cuenta la medida que aparezca con cualquiera de los dos. Una respuesta \"no tiene medidas\" **COBRA** —es el dato que se vino a comprar—; una fecha que no coincide responde 404 y no cobra. ⚠️ **Advertencia de cobertura que conviene conocer**: el registro certifica \"sin medidas correctivas\" también para documentos que **no existen**, así que este veredicto no prueba que la persona exista; para eso está `/api/cedula`. Fuera de la cédula ni siquiera hay fecha que valide: cualquier número sin registros sale \"sin medidas\". Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
+        "description": "Antecedentes de medidas correctivas de la Policía Nacional por documento: si la persona tiene medidas correctivas pendientes por cumplir en el Registro Nacional de Medidas Correctivas (**RNMC**), creado por la **Ley 1801 de 2016**, el Código Nacional de Seguridad y Convivencia Ciudadana. Son las sanciones por comportamientos contrarios a la convivencia —riñas, consumo en espacio público, porte de armas blancas, ruido— y quedan pendientes hasta que la persona paga la multa o cumple la medida pedagógica. **No es lo mismo que `/api/antecedentes-judiciales`**: aquél son asuntos pendientes con autoridades JUDICIALES y éste sanciones de POLICÍA; una persona limpia en uno puede no estarlo en el otro, así que una verificación seria consulta los dos. Devuelve el veredicto, el nombre completo del titular **sin enmascarar** (solo con cédula de ciudadanía, y no siempre: con los demás tipos el certificado no lo trae y `nombre` viene vacío), el número de registro con el que se verifica el certificado ante la Policía —ese número lo imprime la Policía solo en el certificado SIN medidas; cuando el certificado trae medidas, ese campo viene vacío— y el texto oficial literal, listo para mostrar o imprimir. Con cédula de ciudadanía (`CC`) requiere la **fecha de expedición** del documento: la exige la fuente para autenticar, no nosotros. Con cédula de extranjería, tarjeta de identidad, pasaporte, PPT o PEP el registro no la pide: la que llegue se ignora. El registro no tiene PPT ni PEP; esos dos se consultan como documento de identificación extranjero y como cédula de extranjería, y cuenta la medida que aparezca con cualquiera de los dos. Una respuesta \"no tiene medidas\" **COBRA** —es el dato que se vino a comprar—. Si el registro rechaza la fecha, responde 404 y no cobra; pero a veces emite el certificado **sin comprobar la fecha**, y se reconoce porque `nombre` llega vacío aunque el documento sea `CC`: en ese caso confirma que el número esté bien escrito antes de usar el veredicto. ⚠️ **Advertencia de cobertura que conviene conocer**: el registro certifica \"sin medidas correctivas\" también para documentos que **no existen**, así que este veredicto no prueba que la persona exista; para eso está `/api/cedula`. Fuera de la cédula ni siquiera hay fecha que valide: cualquier número sin registros sale \"sin medidas\". Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
         "x-credits": 1,
         "security": [
           {
@@ -8434,7 +8562,7 @@
                   "nombre": {
                     "type": "string",
                     "example": "JUAN PEREZ GOMEZ",
-                    "description": "Nombre completo de la persona o razón social. El orden no importa: la comparación es por palabras, sin tildes ni puntuación. Va en alfabeto latino, como en el documento. Se exige que TODAS las palabras del nombre aparezcan en el registro, así que apellidos sueltos devuelven muchas coincidencias y nombres completos muy pocas."
+                    "description": "Nombre completo de la persona o razón social. El orden no importa: la comparación es por palabras, sin tildes ni puntuación. Va en alfabeto latino, como en el documento. También sale quien figura en la lista con menos nombres que los que envías: «JUAN CARLOS PEREZ GOMEZ» encuentra a «PEREZ GOMEZ, Juan», con un puntaje menor que 1. Un apellido suelto devuelve muchas coincidencias y un nombre completo, pocas: para descartar un homónimo compara `documentos` y `fechasNacimiento`."
                   },
                   "refresh": {
                     "type": "boolean",
@@ -8542,7 +8670,7 @@
                   "nombre": {
                     "type": "string",
                     "example": "JUAN PEREZ GOMEZ",
-                    "description": "Nombre completo de la persona o razón social, en cualquier orden. La comparación es por palabras, sin tildes ni puntuación, y cubre también los alias que registra cada lista. Va en alfabeto latino, como en el documento. Se exige que TODAS las palabras del nombre aparezcan en el registro, así que un apellido suelto devuelve muchas coincidencias y un nombre completo muy pocas."
+                    "description": "Nombre completo de la persona o razón social, en cualquier orden. La comparación es por palabras, sin tildes ni puntuación, y cubre también los alias que registra cada lista. Va en alfabeto latino, como en el documento. También sale quien figura en una lista con menos nombres que los que envías: «JUAN CARLOS PEREZ GOMEZ» encuentra a «PEREZ GOMEZ, Juan», con un puntaje menor que 1. Un apellido suelto devuelve muchas coincidencias y un nombre completo, pocas: para descartar un homónimo compara `documentos` y `fechasNacimiento` cuando la lista los publica."
                   },
                   "refresh": {
                     "type": "boolean",
@@ -8668,7 +8796,7 @@
         "tags": [
           "Antecedentes de personas"
         ],
-        "description": "Notificaciones rojas públicas de INTERPOL por nombre. Nombres y apellidos van SEPARADOS porque la fuente los filtra por campos distintos; mandarlo todo junto en uno solo no encuentra nada. Devuelve cada notificación con su identificador oficial, fecha de nacimiento, nacionalidades y el enlace a la ficha pública. Cuesta 1 crédito. **Hoy responde 503 `fuente_no_disponible` y no cobra**: la fuente rechaza todas nuestras salidas de red y queda pendiente habilitar una que acepte. Costo: 1 crédito por consulta con datos.",
+        "description": "Notificaciones rojas públicas de INTERPOL por nombre. Nombres y apellidos van SEPARADOS porque la fuente los filtra por campos distintos; mandarlo todo junto en uno solo no encuentra nada. La búsqueda cubre las variantes de tilde y mayúsculas, y devuelve cada notificación con su identificador oficial, fecha de nacimiento, nacionalidades y el enlace a la ficha pública. Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
         "x-credits": 1,
         "security": [
           {
@@ -8723,14 +8851,14 @@
                     "totalCoincidencias": 1,
                     "notificaciones": [
                       {
-                        "id": "2025/81694",
+                        "id": "2099/12345",
                         "nombres": "JUAN",
                         "apellidos": "PEREZ GOMEZ",
                         "fechaNacimiento": "1985/03/14",
                         "nacionalidades": [
                           "CO"
                         ],
-                        "fichaUrl": "https://www.interpol.int/en/How-we-work/Notices/Red-Notices/View-Red-Notices#2025-81694"
+                        "fichaUrl": "https://www.interpol.int/en/How-we-work/Notices/Red-Notices/View-Red-Notices#2099-12345"
                       }
                     ]
                   },
@@ -10880,15 +11008,48 @@
                     },
                     "riesgosLaborales": {
                       "tiene": true,
-                      "registros": []
+                      "registros": [
+                        {
+                          "administradora": "ARL DE EJEMPLO S.A.",
+                          "regimen": "",
+                          "fechaAfiliacion": "2024-11-01",
+                          "estado": "Activa",
+                          "tipoAfiliado": "",
+                          "ubicacion": "SANTIAGO DE CALI",
+                          "actividadEconomica": "",
+                          "tipoMiembro": ""
+                        }
+                      ]
                     },
                     "compensacionFamiliar": {
                       "tiene": true,
-                      "registros": []
+                      "registros": [
+                        {
+                          "administradora": "CAJA DE COMPENSACION DE EJEMPLO",
+                          "regimen": "",
+                          "fechaAfiliacion": "2024-11-01",
+                          "estado": "Activo",
+                          "tipoAfiliado": "Trabajador afiliado dependiente",
+                          "ubicacion": "SANTIAGO DE CALI",
+                          "actividadEconomica": "",
+                          "tipoMiembro": "Afiliado"
+                        }
+                      ]
                     },
                     "cesantias": {
                       "tiene": true,
-                      "registros": []
+                      "registros": [
+                        {
+                          "administradora": "FONDO DE CESANTIAS DE EJEMPLO S.A.",
+                          "regimen": "CESANTÍAS: TRADICIONAL",
+                          "fechaAfiliacion": "2025-02-14",
+                          "estado": "VIGENTE",
+                          "tipoAfiliado": "",
+                          "ubicacion": "SANTIAGO DE CALI",
+                          "actividadEconomica": "",
+                          "tipoMiembro": ""
+                        }
+                      ]
                     },
                     "pensionado": {
                       "tiene": false,
