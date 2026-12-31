@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "placapi"
 dynamic = ["version"]
-description = "Cliente oficial de PlacApi: RUNT, SIMIT, SOAT, tecnomecánica, FASECOLDA y RUES de Colombia desde Python."
+description = "Cliente oficial de PlacApi: RUNT, SIMIT, SOAT, tecnomecánica, FASECOLDA y RUES de Colombia, y notificaciones rojas públicas de INTERPOL por nombre."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
@@ -20,6 +20,8 @@ keywords = [
     "placa",
     "vehiculo",
     "kyc",
+    "interpol",
+    "red-notices",
     "tecnomecanica",
     "rues",
     "api",

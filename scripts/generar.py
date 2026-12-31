@@ -78,6 +78,7 @@ def leer_operaciones(spec: dict) -> list[dict]:
                     "tag": tags[0] if tags else "",
                     "credits": int(op.get("x-credits", 1)),
                     "required": tuple(esquema.get("required") or ()),
+                    "any_of": [r["required"][0] for r in esquema.get("anyOf", []) if len(r.get("required", [])) == 1],
                 }
             )
     return ops
@@ -130,7 +131,10 @@ def _fila(op: dict) -> str:
     metodo = METODOS.get(op["id"])
     ruta = op["path"].lstrip("/")
     python = f"`{metodo}()`" if metodo else f'`call("{ruta}", …)`'
-    campos = ", ".join(f"`{c}`" for c in op["required"]) or "—"
+    grupos = [f"`{c}`" for c in op["required"]]
+    if op["any_of"]:
+        grupos.append(" o ".join(f"`{c}`" for c in op["any_of"]))
+    campos = ", ".join(grupos) or "—"
     return f"| `{ruta}` | {_celda(op['summary'])} | {op['credits']} | {campos} | {python} |"
 
 

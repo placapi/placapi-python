@@ -141,6 +141,9 @@
     "/consulta-full": {
       "post": {
         "operationId": "consulta-full",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/consulta-full"
+        },
         "summary": "Consulta full (todo en uno)",
         "tags": [
           "Reporte completo"
@@ -664,6 +667,9 @@
     "/consulta": {
       "post": {
         "operationId": "consulta",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/consulta-vehicular"
+        },
         "summary": "Consulta vehicular (RUNT)",
         "tags": [
           "Vehículo (RUNT)"
@@ -910,6 +916,9 @@
     "/decodificar-vin": {
       "post": {
         "operationId": "decodificar-vin",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/decodificar-vin"
+        },
         "summary": "Decodificar VIN",
         "tags": [
           "Vehículo (RUNT)"
@@ -1033,6 +1042,9 @@
     "/consulta-por-vin": {
       "post": {
         "operationId": "consulta-por-vin",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/consulta-por-vin"
+        },
         "summary": "Consulta vehicular por VIN",
         "tags": [
           "Vehículo (RUNT)"
@@ -1245,6 +1257,9 @@
     "/apto-traspaso": {
       "post": {
         "operationId": "apto-traspaso",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/apto-traspaso"
+        },
         "summary": "Apto para traspaso",
         "tags": [
           "Vehículo (RUNT)"
@@ -1362,6 +1377,9 @@
     "/vehiculo-basico": {
       "post": {
         "operationId": "vehiculo-basico",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/vehiculo-basico"
+        },
         "summary": "Vehículo básico (liviano)",
         "tags": [
           "Vehículo (RUNT)"
@@ -1480,6 +1498,9 @@
     "/consulta-placa": {
       "post": {
         "operationId": "consulta-placa",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/consulta-placa"
+        },
         "summary": "Ficha técnica, SOAT y tecnomecánica por placa",
         "tags": [
           "Consulta solo con la placa"
@@ -1687,6 +1708,9 @@
     "/multas": {
       "post": {
         "operationId": "multas",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/multas"
+        },
         "summary": "Multas SIMIT",
         "tags": [
           "Multas y comparendos (SIMIT)"
@@ -1831,6 +1855,9 @@
     "/comparendos": {
       "post": {
         "operationId": "comparendos",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/comparendos-por-cedula"
+        },
         "summary": "Comparendos por cédula",
         "tags": [
           "Multas y comparendos (SIMIT)"
@@ -1946,6 +1973,9 @@
     "/comparendo": {
       "post": {
         "operationId": "comparendo",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/detalle-de-comparendo"
+        },
         "summary": "Detalle de comparendo",
         "tags": [
           "Multas y comparendos (SIMIT)"
@@ -2066,6 +2096,9 @@
     "/acuerdos-pago": {
       "post": {
         "operationId": "acuerdos-pago",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/acuerdos-de-pago"
+        },
         "summary": "Acuerdos de pago",
         "tags": [
           "Multas y comparendos (SIMIT)"
@@ -2179,6 +2212,9 @@
     "/resoluciones": {
       "post": {
         "operationId": "resoluciones",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/resoluciones-de-transito"
+        },
         "summary": "Resoluciones de tránsito",
         "tags": [
           "Multas y comparendos (SIMIT)"
@@ -2294,6 +2330,9 @@
     "/estado-cuenta-transito": {
       "post": {
         "operationId": "estado-cuenta-transito",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/estado-de-cuenta-de-transito"
+        },
         "summary": "Estado de cuenta de tránsito",
         "tags": [
           "Multas y comparendos (SIMIT)"
@@ -2440,6 +2479,9 @@
     "/suspension-licencia": {
       "post": {
         "operationId": "suspension-licencia",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/suspension-de-licencia"
+        },
         "summary": "Suspensión de licencia",
         "tags": [
           "Licencias de conducción"
@@ -2545,6 +2587,9 @@
     "/paz-salvo": {
       "post": {
         "operationId": "paz-salvo",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/paz-y-salvo"
+        },
         "summary": "Paz y salvo de tránsito",
         "tags": [
           "Multas y comparendos (SIMIT)"
@@ -2648,6 +2693,9 @@
     "/impuestos": {
       "post": {
         "operationId": "impuestos",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/impuesto-vehicular"
+        },
         "summary": "Impuesto vehicular",
         "tags": [
           "Impuestos y movilidad"
@@ -2797,6 +2845,9 @@
     "/derechos-transito-barranquilla": {
       "post": {
         "operationId": "derechos-transito-barranquilla",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/derechos-de-transito-barranquilla"
+        },
         "summary": "Derechos de tránsito de Barranquilla",
         "tags": [
           "Impuestos y movilidad"
@@ -2925,6 +2976,9 @@
     "/avaluo": {
       "post": {
         "operationId": "avaluo",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/avaluo"
+        },
         "summary": "Avalúo FASECOLDA",
         "tags": [
           "Avalúos (FASECOLDA y base gravable)"
@@ -3104,6 +3158,9 @@
     "/avaluo-por-codigo": {
       "post": {
         "operationId": "avaluo-por-codigo",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/avaluo-por-codigo"
+        },
         "summary": "Avalúo FASECOLDA por código",
         "tags": [
           "Avalúos (FASECOLDA y base gravable)"
@@ -3262,6 +3319,9 @@
     "/avaluo-por-vin": {
       "post": {
         "operationId": "avaluo-por-vin",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/avaluo-por-vin"
+        },
         "summary": "Avalúo FASECOLDA por VIN",
         "tags": [
           "Avalúos (FASECOLDA y base gravable)"
@@ -3442,6 +3502,9 @@
     "/avaluo-base-gravable": {
       "post": {
         "operationId": "avaluo-base-gravable",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/avaluo-base-gravable"
+        },
         "summary": "Avalúo base gravable (Ministerio de Transporte)",
         "tags": [
           "Avalúos (FASECOLDA y base gravable)"
@@ -3638,6 +3701,9 @@
     "/catalogo": {
       "post": {
         "operationId": "catalogo",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/catalogo-vehicular"
+        },
         "summary": "Catálogo de marcas, modelos y versiones",
         "tags": [
           "Avalúos (FASECOLDA y base gravable)"
@@ -3858,6 +3924,9 @@
     "/perdida-total": {
       "post": {
         "operationId": "perdida-total",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/perdida-total"
+        },
         "summary": "Pérdida total / siniestros",
         "tags": [
           "Vehículo (RUNT)"
@@ -3957,6 +4026,9 @@
     "/accidentes-bogota": {
       "post": {
         "operationId": "accidentes-bogota",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/accidentes-bogota"
+        },
         "summary": "Accidentes de tránsito en Bogotá",
         "tags": [
           "Vehículo (RUNT)"
@@ -4102,6 +4174,9 @@
     "/reporte-hurto": {
       "post": {
         "operationId": "reporte-hurto",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/reporte-hurto"
+        },
         "summary": "Reporte de hurto del vehículo",
         "tags": [
           "Vehículo (RUNT)"
@@ -4243,6 +4318,9 @@
     "/garantias-rgm": {
       "post": {
         "operationId": "garantias-rgm",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/prendas-y-garantias"
+        },
         "summary": "Prendas / garantías mobiliarias",
         "tags": [],
         "description": "Prendas inscritas sobre un vehículo en el Registro de Garantías Mobiliarias (RGM) de Confecámaras, solo con la placa. Da el detalle que el RUNT a veces no entrega cuando solo marca la bandera: acreedor(es), deudor/garante (nombre y documento), folio electrónico, fecha de inscripción (formato del registro, dd/mm/aaaa hh:mm:ss) y última operación (inscripción, modificación, ejecución). Sin folios responde `tienePrenda: false` con `garantias: []`, que significa «sin folio en ese registro», no «sin prenda»: la bandera de prenda y los embargos salen del RUNT con el documento del propietario (`/api/apto-traspaso`, `/api/consulta`). Registro sin responder: 502 `source_error`, sin cobro. Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
@@ -4338,6 +4416,9 @@
     "/pico-y-placa": {
       "post": {
         "operationId": "pico-y-placa",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/pico-y-placa"
+        },
         "summary": "Pico y placa",
         "tags": [
           "Impuestos y movilidad"
@@ -4487,6 +4568,9 @@
     "/licencia": {
       "post": {
         "operationId": "licencia",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/licencias-conduccion"
+        },
         "summary": "Licencias de conducción",
         "tags": [
           "Licencias de conducción"
@@ -4636,6 +4720,9 @@
     "/identidad-br": {
       "post": {
         "operationId": "identidad-br",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/identidad-brasil"
+        },
         "summary": "Identidad Brasil (CPF)",
         "tags": [],
         "description": "Nombre completo de una persona brasileña por CPF, contra la certidão de contas julgadas irregulares del TCU (Tribunal de Contas da União), que valida el CPF contra la base de la Receita Federal. La consulta va SOLO con el CPF y devuelve `nombre`, `nombres` y `apellidos`; fecha de nacimiento, edad, sexo e `isAlive` llegan en `null` y van en `cobertura.noPublicados`. `fechaNacimiento` es opcional y en la vía actual no cambia la respuesta. El CPF se valida con sus dos dígitos verificadores ANTES de consultar —uno mal escrito no puede existir— y responde 400 sin cobrar; un CPF que no figura en la Receita responde 404 `no_encontrado` sin cobrar. Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
@@ -4746,6 +4833,9 @@
     "/identidad-mx": {
       "post": {
         "operationId": "identidad-mx",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/identidad-mexico"
+        },
         "summary": "Identidad México (CURP)",
         "tags": [
           "Identidad México (CURP, INE, cédula profesional)"
@@ -4848,6 +4938,9 @@
     "/cedula-profesional-mx": {
       "post": {
         "operationId": "cedula-profesional-mx",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/cedula-profesional-mexico"
+        },
         "summary": "Cédula profesional México (SEP)",
         "tags": [
           "Identidad México (CURP, INE, cédula profesional)"
@@ -4955,6 +5048,9 @@
     "/ine-mx": {
       "post": {
         "operationId": "ine-mx",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/ine-mexico"
+        },
         "summary": "Validación INE México (Finanzas CDMX)",
         "tags": [
           "Identidad México (CURP, INE, cédula profesional)"
@@ -5062,6 +5158,9 @@
     "/identidad-pe": {
       "post": {
         "operationId": "identidad-pe",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/identidad-pe"
+        },
         "summary": "Identidad Perú (DNI/CE)",
         "tags": [
           "Identidad Perú (DNI/CE)"
@@ -5172,6 +5271,9 @@
     "/empresa-pe": {
       "post": {
         "operationId": "empresa-pe",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/empresa-peru"
+        },
         "summary": "Empresa Perú (SUNARP)",
         "tags": [
           "Empresas Perú (SUNAT, SUNARP)"
@@ -5272,6 +5374,9 @@
     "/contribuyente-cl": {
       "post": {
         "operationId": "contribuyente-cl",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/contribuyente-chile"
+        },
         "summary": "Contribuyente Chile (RUT)",
         "tags": [],
         "description": "Ficha tributaria de un contribuyente chileno por RUT, contra la Situación Tributaria de Terceros del registro tributario chileno, la vista que ese registro muestra de cualquier tercero. Devuelve nombre/razón social, inicio de actividades con fecha, giros económicos (código, descripción, afecto IVA), timbrajes y los indicadores principales (primera categoría, OFE, EMTP, ROFL, RSUB). ⚠️ El registro OCULTA el nombre de las personas naturales ante terceros: llega literalmente `\"**\"` (las empresas traen razón social completa); `cobertura` lo declara. Un RUT que el registro no tiene responde `encontrado: false` con `status: info` y cobra: es el dato que se vino a verificar. Un RUT con dígito verificador inválido responde 400 sin cobrar, y si el registro no responde, tampoco se cobra. Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
@@ -5401,6 +5506,9 @@
     "/deudores-morosos": {
       "post": {
         "operationId": "deudores-morosos",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/deudores-morosos-bogota"
+        },
         "summary": "Deudores morosos de Bogotá (distrital)",
         "tags": [],
         "description": "¿Figura una persona o empresa como **deudor moroso del Distrito Capital (Bogotá)**? Consulta por **CC o NIT** contra el boletín distrital. Devuelve `encontrado`, `cantidad` de obligaciones y el detalle público cuando hay reporte. ⚠️ Es el boletín **distrital**, no el BDME nacional de la Contaduría: `encontrado:false` significa «no figura como deudor moroso del Distrito», no «no debe al Estado». Reportado = hallazgo (cobra); no reportado = ok y también cobra. Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
@@ -5518,6 +5626,9 @@
     "/company-pe": {
       "post": {
         "operationId": "company-pe",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/ruc-peru"
+        },
         "summary": "Empresa Perú por RUC (SUNAT)",
         "tags": [
           "Empresas Perú (SUNAT, SUNARP)"
@@ -5627,6 +5738,9 @@
     "/rnt-cl": {
       "post": {
         "operationId": "rnt-cl",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/transporte-publico-chile"
+        },
         "summary": "Registro Nacional de Transporte (Chile)",
         "tags": [],
         "description": "¿Está una placa chilena inscrita en el **Registro Nacional de Transporte Público y Escolar** del MTT? Consulta por placa. Cuando pertenece, devuelve el **estado** (Vigente / Cancelado Temporal / Cancelado Definitivo), la antigüedad y si cuenta con cinturones de seguridad. Es el dato que el registro vehicular común no da: si el vehículo está habilitado como transporte público o escolar. Una placa fuera del registro responde `enRegistro:false` (cobra: es el hallazgo). Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
@@ -5733,6 +5847,9 @@
     "/vehiculo-pe": {
       "post": {
         "operationId": "vehiculo-pe",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/vehiculo-peru"
+        },
         "summary": "Vehículo Perú",
         "tags": [
           "Vehículo Perú (SUNARP, MTC, SUTRAN)"
@@ -5851,6 +5968,9 @@
     "/vehiculo-mx": {
       "post": {
         "operationId": "vehiculo-mx",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/vehiculo-mexico"
+        },
         "summary": "Vehículo México",
         "tags": [
           "México"
@@ -5977,6 +6097,9 @@
     "/multas-mx": {
       "post": {
         "operationId": "multas-mx",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/multas-mexico"
+        },
         "summary": "Multas México (CDMX)",
         "tags": [
           "México"
@@ -6097,6 +6220,9 @@
     "/verificacion-mx": {
       "post": {
         "operationId": "verificacion-mx",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/verificacion-mexico"
+        },
         "summary": "Verificación México (CDMX)",
         "tags": [
           "México"
@@ -6195,6 +6321,9 @@
     "/licencia-mx": {
       "post": {
         "operationId": "licencia-mx",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/licencia-mexico"
+        },
         "summary": "Licencia México (CDMX, GRO, MIC, PUE y BCN)",
         "tags": [
           "México"
@@ -6312,6 +6441,9 @@
     "/soat-mx": {
       "post": {
         "operationId": "soat-mx",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/soat-mexico"
+        },
         "summary": "Reporte de robo México (VIN)",
         "tags": [
           "México"
@@ -6406,6 +6538,9 @@
     "/revision-tecnica-pe": {
       "post": {
         "operationId": "revision-tecnica-pe",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/revision-tecnica-peru"
+        },
         "summary": "Revisión técnica Perú",
         "tags": [
           "Vehículo Perú (SUNARP, MTC, SUTRAN)"
@@ -6532,6 +6667,9 @@
     "/vehiculo-cl": {
       "post": {
         "operationId": "vehiculo-cl",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/consulta-vehicular-chile"
+        },
         "summary": "Consulta vehicular Chile",
         "tags": [
           "Vehículo Chile (Registro Civil, MTT, Juzgados de Policía Local)"
@@ -6653,6 +6791,9 @@
     "/revision-tecnica-cl": {
       "post": {
         "operationId": "revision-tecnica-cl",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/revision-tecnica-chile"
+        },
         "summary": "Revisión técnica Chile",
         "tags": [
           "Vehículo Chile (Registro Civil, MTT, Juzgados de Policía Local)"
@@ -6771,6 +6912,9 @@
     "/soap-cl": {
       "post": {
         "operationId": "soap-cl",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/soap-chile"
+        },
         "summary": "SOAP Chile",
         "tags": [
           "Vehículo Chile (Registro Civil, MTT, Juzgados de Policía Local)"
@@ -6879,6 +7023,9 @@
     "/multas-cl": {
       "post": {
         "operationId": "multas-cl",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/multas-chile"
+        },
         "summary": "Multas Chile",
         "tags": [
           "Vehículo Chile (Registro Civil, MTT, Juzgados de Policía Local)"
@@ -7013,6 +7160,9 @@
     "/encargo-robo-cl": {
       "post": {
         "operationId": "encargo-robo-cl",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/encargo-robo-chile"
+        },
         "summary": "Encargo por robo Chile",
         "tags": [
           "Vehículo Chile (Registro Civil, MTT, Juzgados de Policía Local)"
@@ -7144,6 +7294,9 @@
     "/recall-cl": {
       "post": {
         "operationId": "recall-cl",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/recall-chile"
+        },
         "summary": "Recalls Chile",
         "tags": [
           "Vehículo Chile (Registro Civil, MTT, Juzgados de Policía Local)"
@@ -7280,6 +7433,9 @@
     "/tasacion-cl": {
       "post": {
         "operationId": "tasacion-cl",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/tasacion-chile"
+        },
         "summary": "Tasación y permiso de circulación Chile",
         "tags": [
           "Vehículo Chile (Registro Civil, MTT, Juzgados de Policía Local)"
@@ -7431,6 +7587,9 @@
     "/vehiculo-ec": {
       "post": {
         "operationId": "vehiculo-ec",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/consulta-vehicular-ecuador"
+        },
         "summary": "Consulta vehicular Ecuador",
         "tags": [
           "Vehículo Ecuador (tránsito, SRI, CTE, ATM)"
@@ -7591,6 +7750,9 @@
     "/multas-ec": {
       "post": {
         "operationId": "multas-ec",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/multas-ecuador"
+        },
         "summary": "Multas Ecuador",
         "tags": [
           "Vehículo Ecuador (tránsito, SRI, CTE, ATM)"
@@ -7739,6 +7901,9 @@
     "/soat-pe": {
       "post": {
         "operationId": "soat-pe",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/soat-peru"
+        },
         "summary": "SOAT Perú",
         "tags": [
           "Vehículo Perú (SUNARP, MTC, SUTRAN)"
@@ -7845,6 +8010,9 @@
     "/multas-pe": {
       "post": {
         "operationId": "multas-pe",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/multas-peru"
+        },
         "summary": "Papeletas Perú",
         "tags": [
           "Vehículo Perú (SUNARP, MTC, SUTRAN)"
@@ -7965,6 +8133,9 @@
     "/licencia-pe": {
       "post": {
         "operationId": "licencia-pe",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/licencia-peru"
+        },
         "summary": "Licencia Perú",
         "tags": [
           "Licencias de conducción Perú (MTC)"
@@ -8075,6 +8246,9 @@
     "/antecedentes-disciplinarios": {
       "post": {
         "operationId": "antecedentes-disciplinarios",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/antecedentes-disciplinarios"
+        },
         "summary": "Antecedentes disciplinarios",
         "tags": [
           "Antecedentes de personas"
@@ -8219,6 +8393,9 @@
     "/antecedentes-fiscales": {
       "post": {
         "operationId": "antecedentes-fiscales",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/antecedentes-fiscales"
+        },
         "summary": "Antecedentes fiscales",
         "tags": [
           "Antecedentes de personas"
@@ -8323,6 +8500,9 @@
     "/antecedentes-judiciales": {
       "post": {
         "operationId": "antecedentes-judiciales",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/antecedentes-judiciales"
+        },
         "summary": "Antecedentes judiciales",
         "tags": [
           "Antecedentes de personas"
@@ -8426,6 +8606,9 @@
     "/antecedentes-rnmc": {
       "post": {
         "operationId": "antecedentes-rnmc",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/medidas-correctivas"
+        },
         "summary": "Medidas correctivas (RNMC)",
         "tags": [
           "Antecedentes de personas"
@@ -8538,6 +8721,9 @@
     "/listas-restrictivas": {
       "post": {
         "operationId": "listas-restrictivas",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/listas-restrictivas"
+        },
         "summary": "Listas restrictivas (OFAC)",
         "tags": [
           "Antecedentes de personas"
@@ -8646,6 +8832,9 @@
     "/listas-internacionales": {
       "post": {
         "operationId": "listas-internacionales",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/listas-internacionales"
+        },
         "summary": "Listas internacionales (OFAC + ONU + FBI + DEA + Europol)",
         "tags": [
           "Antecedentes de personas"
@@ -8792,11 +8981,14 @@
     "/notificaciones-internacionales": {
       "post": {
         "operationId": "notificaciones-internacionales",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/notificaciones-internacionales"
+        },
         "summary": "Notificaciones rojas (INTERPOL)",
         "tags": [
           "Antecedentes de personas"
         ],
-        "description": "Notificaciones rojas públicas de INTERPOL por nombre. Nombres y apellidos van SEPARADOS porque la fuente los filtra por campos distintos; mandarlo todo junto en uno solo no encuentra nada. La búsqueda cubre las variantes de tilde y mayúsculas, y devuelve cada notificación con su identificador oficial, fecha de nacimiento, nacionalidades y el enlace a la ficha pública. Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
+        "description": "Busca notificaciones rojas públicas de INTERPOL (Red Notices) por nombres o apellidos, sin cédula. Envía `nombres` y `apellidos` por separado, al menos uno y preferiblemente ambos. La búsqueda admite tildes y mayúsculas. Una coincidencia (`danger`) requiere revisar posibles homónimos. Cero coincidencias (`ok`) solo describe los avisos publicados y también cuesta 1 crédito en una consulta nueva. No acredita identidad ni antecedentes penales. Es independiente de SARLAFT y de listas internacionales. Costo: 1 crédito por consulta con datos.",
         "x-credits": 1,
         "security": [
           {
@@ -8810,16 +9002,32 @@
               "schema": {
                 "type": "object",
                 "required": [],
+                "anyOf": [
+                  {
+                    "required": [
+                      "nombres"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "apellidos"
+                    ]
+                  }
+                ],
                 "properties": {
                   "nombres": {
                     "type": "string",
                     "example": "JUAN",
-                    "description": "Nombres de pila. Se requiere al menos uno de `nombres` o `apellidos`."
+                    "description": "Nombres de pila en alfabeto latino, de 2 a 80 caracteres. Obligatorio si omites `apellidos`.",
+                    "minLength": 2,
+                    "maxLength": 80
                   },
                   "apellidos": {
                     "type": "string",
                     "example": "PEREZ GOMEZ",
-                    "description": "Apellidos. Se requiere al menos uno de `nombres` o `apellidos`."
+                    "description": "Apellidos en alfabeto latino, de 2 a 80 caracteres. Obligatorio si omites `nombres`.",
+                    "minLength": 2,
+                    "maxLength": 80
                   },
                   "refresh": {
                     "type": "boolean",
@@ -8837,7 +9045,7 @@
         },
         "responses": {
           "200": {
-            "description": "Consulta ejecutada. Cada fuente reporta su propio status (ok, empty, error).",
+            "description": "danger indica posibles coincidencias por nombre. ok indica cero coincidencias públicas. Ambos cuestan 1 crédito en una consulta nueva. Una respuesta desde caché cuesta 0.",
             "content": {
               "application/json": {
                 "example": {
@@ -8870,7 +9078,7 @@
             }
           },
           "400": {
-            "description": "Cuerpo inválido: placa o documento con formato incorrecto (code: bad_request)."
+            "description": "Se requiere nombres o apellidos en alfabeto latino (bad_request)."
           },
           "401": {
             "description": "No autenticado o API key inválida (code: unauthorized)."
@@ -8879,7 +9087,7 @@
             "description": "Sin créditos suficientes (code: no_credits). No se cobró nada. El body trae costo (créditos que pide la consulta), saldo (los que tiene la cuenta), comprar (URL para recargar) y desde (el paquete mínimo con su precio). Si la clave tiene un tope de consumo fijado por el dueño de la cuenta y no le alcanza, el code es key_limit_reached y el body trae costo, tope y restante."
           },
           "404": {
-            "description": "Sin resultado. El cobro depende del endpoint y del código de respuesta. En los endpoints con cuota mensual, charged indica si hubo cobro y freeNoResultsLeft cuántas respuestas gratuitas quedan para ese código. Ver https://placapi.com/docs/errores."
+            "description": "Dato fuera de los casos del sandbox. En producción cero coincidencias devuelve 200."
           },
           "429": {
             "description": "Rate limit excedido: 1000 consultas/minuto por API key (code: rate_limited). Respeta Retry-After."
@@ -8889,6 +9097,9 @@
           },
           "502": {
             "description": "La fuente oficial no respondió a tiempo (code: source_error). Reintentar más tarde. No se cobra crédito."
+          },
+          "503": {
+            "description": "Consulta no disponible (fuente_no_disponible). Sin cobro ni veredicto."
           }
         }
       }
@@ -8896,6 +9107,9 @@
     "/sarlaft": {
       "post": {
         "operationId": "sarlaft",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/sarlaft"
+        },
         "summary": "Verificación SARLAFT",
         "tags": [
           "Empresas y Estado"
@@ -9190,6 +9404,9 @@
     "/certificado-antecedentes": {
       "post": {
         "operationId": "certificado-antecedentes",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/certificado-antecedentes"
+        },
         "summary": "Certificados de antecedentes en PDF",
         "tags": [
           "Certificados en PDF"
@@ -9434,6 +9651,9 @@
     "/certificado-tecnomecanica": {
       "post": {
         "operationId": "certificado-tecnomecanica",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/certificado-tecnomecanica"
+        },
         "summary": "Certificado de tecnomecánica en PDF",
         "tags": [
           "Certificados en PDF"
@@ -9556,6 +9776,9 @@
     "/secop": {
       "post": {
         "operationId": "secop",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/contratacion-estatal"
+        },
         "summary": "Contratación estatal (SECOP II)",
         "tags": [
           "Empresas y Estado"
@@ -9696,6 +9919,9 @@
     "/rama-judicial": {
       "post": {
         "operationId": "rama-judicial",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/procesos-judiciales"
+        },
         "summary": "Procesos judiciales",
         "tags": [
           "Empresas y Estado"
@@ -9858,6 +10084,9 @@
     "/rama-juzgado": {
       "post": {
         "operationId": "rama-juzgado",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/procesos-por-juzgado"
+        },
         "summary": "Procesos judiciales por juzgado/ponente",
         "tags": [],
         "description": "Procesos judiciales de la **Rama Judicial de Colombia** filtrados por **ponente (juez o magistrado) y clase de proceso**, con código de despacho opcional para acotar: la vista de un despacho, no la de una persona. Complementa a `/api/rama-judicial`, que busca por radicado o por nombre de una parte, y sale de la misma Consulta de Procesos Nacional Unificada. Devuelve los procesos con despacho, departamento, fechas y las partes separadas por rol, 20 por página. Cero procesos es una respuesta válida (ese ponente y esa clase no tienen procesos publicados) y COBRA. Caché de 6 horas; un hit no cobra. Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
@@ -9972,6 +10201,9 @@
     "/taxi-bogota/card": {
       "post": {
         "operationId": "taxi-bogota-card",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/taxi-bogota-tarjeta"
+        },
         "summary": "Taxi de Bogotá por tarjeta de control",
         "tags": [],
         "description": "Taxi de Bogotá por **tarjeta de control**: para plataformas de movilidad, aseguradoras y empresas de taxi que verifican que el taxi esté al día. Devuelve la tarjeta, placa, empresa/NIT, número de tarjeta de operación y vencimientos de SOAT/RTM/TO. No publica nombre, documento, foto, sangre ni género del conductor. Una tarjeta inexistente se devuelve como `encontrado: false` (cobra). Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
@@ -10070,6 +10302,9 @@
     "/taxi-bogota/plate": {
       "post": {
         "operationId": "taxi-bogota-plate",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/taxi-bogota-placa"
+        },
         "summary": "Taxi de Bogotá por placa",
         "tags": [],
         "description": "Taxi de Bogotá por **placa**: dice si la placa es de un taxi de Bogotá y devuelve las tarjetas de control asociadas, con empresa/NIT, número de tarjeta de operación y vencimientos de SOAT/RTM/TO. No publica nombre, documento, foto, sangre ni género. Una placa sin taxi responde 200 con `conductores: []` y `encontrado: false` (cobra). Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
@@ -10168,6 +10403,9 @@
     "/sigep": {
       "post": {
         "operationId": "sigep",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/bienes-y-rentas"
+        },
         "summary": "Declaraciones de bienes y rentas",
         "tags": [
           "Empresas y Estado"
@@ -10291,6 +10529,9 @@
     "/rues": {
       "post": {
         "operationId": "rues",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/registro-mercantil"
+        },
         "summary": "Registro mercantil",
         "tags": [
           "Empresas y Estado"
@@ -10426,6 +10667,9 @@
     "/cedula": {
       "post": {
         "operationId": "cedula",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/nombre-por-cedula"
+        },
         "summary": "Nombre por documento",
         "tags": [
           "Antecedentes de personas"
@@ -10545,6 +10789,9 @@
     "/sisben": {
       "post": {
         "operationId": "sisben",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/sisben"
+        },
         "summary": "Clasificación social (Sisbén y RUI)",
         "tags": [
           "Antecedentes de personas"
@@ -10667,6 +10914,9 @@
     "/rui": {
       "post": {
         "operationId": "rui",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/rui"
+        },
         "summary": "Registro Universal de Ingresos (RUI)",
         "tags": [
           "Antecedentes de personas"
@@ -10789,6 +11039,9 @@
     "/puesto-votacion": {
       "post": {
         "operationId": "puesto-votacion",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/puesto-de-votacion"
+        },
         "summary": "Puesto de votación",
         "tags": [
           "Antecedentes de personas"
@@ -10895,6 +11148,9 @@
     "/ruaf": {
       "post": {
         "operationId": "ruaf",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/ruaf"
+        },
         "summary": "Afiliaciones a seguridad social",
         "tags": [
           "Antecedentes de personas"
@@ -11104,6 +11360,9 @@
     "/eps": {
       "post": {
         "operationId": "eps",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/eps"
+        },
         "summary": "Afiliación en salud (ADRES)",
         "tags": [
           "Antecedentes de personas"
@@ -11229,6 +11488,9 @@
     "/arl-sura": {
       "post": {
         "operationId": "arl-sura",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/arl-sura"
+        },
         "summary": "Afiliación a ARL SURA (riesgos laborales)",
         "tags": [
           "Antecedentes de personas"
@@ -11336,6 +11598,9 @@
     "/telefono": {
       "post": {
         "operationId": "telefono",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/telefono"
+        },
         "summary": "Fecha de creación probable de una línea móvil",
         "tags": [],
         "description": "La fecha probable de creación de una línea móvil colombiana, por número de 9 a 11 dígitos, sin documento ni titular. Responde en segundos con dos campos: el número y `fechaCreacionProbable`. ⚠️ Es una fecha PROBABLE y una cota inferior: la línea existía en esa fecha o antes, y puede ser bastante más antigua. Por eso sirve para acreditar una antigüedad mínima —una fecha de hace años prueba que la línea existe al menos desde entonces—, pero una fecha reciente no prueba que la línea sea nueva. ⚠️ No todas las líneas tienen fecha: entonces `fechaCreacionProbable` llega en `null` y la consulta cobra igual —es una respuesta válida—. No devuelve el titular ni otros datos de la persona. Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
@@ -11419,6 +11684,9 @@
     "/correo": {
       "post": {
         "operationId": "correo",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/correo"
+        },
         "summary": "Fecha de creación probable de un correo",
         "tags": [],
         "description": "La fecha probable de creación de un correo electrónico, por la dirección de email, sin documento ni titular. Responde con dos campos: el correo y `fechaCreacionProbable`. ⚠️ Es una fecha PROBABLE y una cota inferior: el correo existía en esa fecha o antes, y puede ser bastante más antiguo. Por eso sirve para acreditar una antigüedad mínima en un registro —una fecha de hace años prueba que el correo existe al menos desde entonces—, pero `null` no prueba que el correo sea nuevo. ⚠️ No todos los correos tienen fecha: cuando no hay ninguna, `fechaCreacionProbable` llega en `null` y la consulta cobra igual —es una respuesta válida—. Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
@@ -11502,6 +11770,9 @@
     "/rethus": {
       "post": {
         "operationId": "rethus",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/rethus"
+        },
         "summary": "Registro de talento humano en salud (RETHUS)",
         "tags": [
           "Antecedentes de personas"
@@ -11640,6 +11911,9 @@
     "/situacion-militar": {
       "post": {
         "operationId": "situacion-militar",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/situacion-militar"
+        },
         "summary": "Situación militar (libreta militar)",
         "tags": [
           "Antecedentes de personas"
@@ -11740,6 +12014,9 @@
     "/tarjeta-profesional-contador": {
       "post": {
         "operationId": "tarjeta-profesional-contador",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/tarjeta-profesional-contador"
+        },
         "summary": "Tarjeta profesional de contador público",
         "tags": [
           "Antecedentes de personas"
@@ -11845,6 +12122,9 @@
     "/tarjeta-profesional-abogado": {
       "post": {
         "operationId": "tarjeta-profesional-abogado",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/tarjeta-profesional-abogado"
+        },
         "summary": "Tarjeta profesional de abogado",
         "tags": [
           "Antecedentes de personas"
@@ -11953,6 +12233,9 @@
     "/tarjeta-profesional-ingeniero": {
       "post": {
         "operationId": "tarjeta-profesional-ingeniero",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/tarjeta-profesional-ingeniero"
+        },
         "summary": "Matrícula profesional de ingeniero",
         "tags": [
           "Antecedentes de personas"
@@ -12061,6 +12344,9 @@
     "/copnia-matricula": {
       "post": {
         "operationId": "copnia-matricula",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/matricula-copnia"
+        },
         "summary": "Matrícula profesional de ingeniero (por matrícula)",
         "tags": [],
         "description": "Consulta una matrícula profesional de ingeniería por su NÚMERO de matrícula en el Consejo Profesional Nacional de Ingeniería (COPNIA): el mismo registro que usa `/api/tarjeta-profesional-ingeniero`, que consulta por documento. Sirve cuando se tiene el número que trae una propuesta, un plano o una hoja de vida. Devuelve si la matrícula figura, su estado (`estado`, p. ej. «VIGENTE» o «SUSPENDIDA»; `vigente` true/false cuando el estado lo dice, null si no se reconoce), el nombre del titular, la profesión, el tipo de matrícula, la fecha de la resolución nacional y su número. **No publica la cédula**: el cliente no la aportó y no hace falta para verificar la matrícula. Una matrícula que no figura responde 200 con `inscrito: false` y COBRA. Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
@@ -12151,6 +12437,9 @@
     "/sena-certificados": {
       "post": {
         "operationId": "sena-certificados",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/certificados-sena"
+        },
         "summary": "Certificados de formación (SENA)",
         "tags": [],
         "description": "Certificados de formación del SENA (Servicio Nacional de Aprendizaje) por documento o por el número de registro que aparece en el certificado. Devuelve, por cada certificado, el registro completo, título, tipo, programa, fecha de certificación y fecha de firma. Sirve para verificar la formación del SENA que declara un candidato antes de contratarlo. **No publica el enlace de descarga**: el enlace del certificado vence en 10 minutos. «No se encontraron certificados» responde 200 con `encontrado: false` y COBRA: es el hallazgo. Cuesta 1 crédito. Costo: 1 crédito por consulta con datos.",
@@ -12273,6 +12562,9 @@
     "/invima": {
       "post": {
         "operationId": "invima",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/registro-sanitario"
+        },
         "summary": "Registros sanitarios (INVIMA)",
         "tags": [
           "Empresas y Estado"
@@ -12401,6 +12693,9 @@
     "/estados-financieros": {
       "post": {
         "operationId": "estados-financieros",
+        "externalDocs": {
+          "url": "https://placapi.com/docs/estados-financieros"
+        },
         "summary": "Estados financieros por NIT",
         "tags": [
           "Empresas y Estado"

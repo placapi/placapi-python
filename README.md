@@ -152,6 +152,23 @@ Con el NIT y el documento del representante legal se encadenan los estados finan
 contratación con el Estado (SECOP II), los procesos judiciales y los antecedentes: están en la
 [tabla de endpoints](#endpoints).
 
+### 4. Consultar notificaciones rojas por nombre
+
+Para probar la [API de notificaciones rojas de INTERPOL](https://placapi.com/api-interpol-colombia)
+con una ficha ficticia, configura `PLACAPI_API_KEY` y usa el sandbox.
+
+```python
+from placapi import PlacApi
+
+sandbox = PlacApi(base_url="https://sandbox.placapi.com/api")
+respuesta = sandbox.call("notificaciones-internacionales", nombres="JUAN", apellidos="PEREZ GOMEZ")
+print(respuesta["data"]["totalCoincidencias"])
+```
+
+Envía al menos uno de los dos campos. Una coincidencia por nombre requiere revisión humana.
+En producción, cero coincidencias también cuenta como resultado. Consulta los
+[casos de prueba y errores](https://placapi.com/docs/notificaciones-internacionales#datos-de-prueba).
+
 ## Errores y saldo
 
 ```python
@@ -293,7 +310,7 @@ Generada desde el OpenAPI 1.0.0 de producción (92 endpoints). Créditos según 
 | `antecedentes-rnmc` | Medidas correctivas (RNMC) | 1 | `docNumber` | `call("antecedentes-rnmc", …)` |
 | `listas-restrictivas` | Listas restrictivas (OFAC) | 1 | `nombre` | `call("listas-restrictivas", …)` |
 | `listas-internacionales` | Listas internacionales (OFAC + ONU + FBI + DEA + Europol) | 2 | `nombre` | `call("listas-internacionales", …)` |
-| `notificaciones-internacionales` | Notificaciones rojas (INTERPOL) | 1 | — | `call("notificaciones-internacionales", …)` |
+| `notificaciones-internacionales` | Notificaciones rojas (INTERPOL) | 1 | `nombres` o `apellidos` | `call("notificaciones-internacionales", …)` |
 | `cedula` | Nombre por documento | 1 | `docType`, `docNumber` | `cedula()` |
 | `sisben` | Clasificación social (Sisbén y RUI) | 1 | `docType`, `docNumber` | `call("sisben", …)` |
 | `rui` | Registro Universal de Ingresos (RUI) | 1 | `docType`, `docNumber` | `call("rui", …)` |
@@ -449,6 +466,9 @@ python scripts/generar.py --check        # lo que corre CI: falla si lo generado
 ```
 
 ## English
+
+For public INTERPOL Red Notices, use `call("notificaciones-internacionales", nombres="JUAN", apellidos="PEREZ GOMEZ")` on a sandbox client.
+The [English guide](https://github.com/placapi/placapi-openapi/blob/main/interpol-red-notices.md) covers input fields, name collisions and error handling.
 
 Official Python client for [PlacApi](https://placapi.com), a REST API over Colombian vehicle,
 person and business records: the **RUNT** vehicle registry, **SIMIT** traffic fines, **SOAT**

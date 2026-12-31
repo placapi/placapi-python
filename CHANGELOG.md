@@ -5,6 +5,7 @@
 - `notificaciones-internacionales` (notificaciones rojas de INTERPOL por nombre) ya está disponible:
   `call("notificaciones-internacionales", nombres="…", apellidos="…")`, 1 crédito.
 - Catálogo al día con el OpenAPI vigente.
+- README: ejemplo de notificaciones rojas en el sandbox, con datos ficticios, y guía en inglés.
 
 ## 0.1.2
 
